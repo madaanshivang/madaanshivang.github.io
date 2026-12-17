@@ -148,6 +148,22 @@ footer{padding:72px 0 80px}
 @media(max-width:600px){.gal{grid-template-columns:1fr}}
 @media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gal{grid-template-columns:1fr}.phead{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.scrollmodel{height:420vh;padding:0;position:relative}
+.scrollmodel .sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
+.sm-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(16px,4vw,56px);align-items:center;width:100%}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.steps li{display:grid;gap:4px;padding:12px 0 12px 22px;border-left:2px solid var(--line);opacity:.38;transition:opacity .35s,border-color .35s}
+.steps li b{font-size:clamp(26px,3.4vw,44px);letter-spacing:-.02em;font-weight:500;line-height:1.05}
+.steps li span{font-size:16px;color:var(--mute);max-width:36ch;max-height:0;overflow:hidden;transition:max-height .4s}
+.steps li.on{opacity:1;border-color:var(--acc)}.steps li.on span{max-height:120px}
+.bar{height:2px;background:var(--line);margin:22px 0 0 22px;max-width:260px}.bar i{display:block;height:100%;width:0;background:var(--acc)}
+.sm-stage{position:relative;height:min(78vh,720px);touch-action:pan-y}
+.sm-stage canvas{width:100%;height:100%;display:block}
+.sm-fallback{display:none;position:absolute;inset:0;margin:auto;width:70%;height:90%;color:var(--ink)}
+.no-gl .sm-stage canvas{display:none}.no-gl .sm-fallback{display:block}
+@media(max-width:800px){.sm-grid{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:center;gap:0}.sm-stage{height:52vh}.steps li:not(.on){display:none}.steps li{padding:4px 0 4px 16px}.bar{margin-left:16px}}
+@media(prefers-reduced-motion:reduce){.steps li,.steps li span{transition:none}}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
 </style>
 </head>
 <body>
@@ -177,6 +193,24 @@ footer{padding:72px 0 80px}
       </svg>
     </div>
   </div>
+
+  <section class="scrollmodel" id="process" aria-label="From sketch to built, an animated 3D model"><div class="sticky">
+    <div class="wrap sm-grid">
+      <div class="sm-text">
+        <p class="eyebrow">How a project moves</p>
+        <ol class="steps" id="steps">
+          <li><b>Sketch</b><span>Every project starts as lines on paper.</span></li>
+          <li><b>Model</b><span>Then a Revit model: volumes, openings, a cantilever.</span></li>
+          <li><b>Build</b><span>Taken apart into the layers that get fabricated and built.</span></li>
+          <li><b>Document</b><span>Drawn as the sets that go to site. Scroll on, or turn the model by hand.</span></li>
+        </ol>
+        <div class="bar"><i id="bar"></i></div>
+      </div>
+      <div class="sm-stage"><canvas id="gl" aria-hidden="true"></canvas>
+        <svg class="sm-fallback" viewBox="40 25 320 435" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><g opacity=".45"><path d="M200 40 330 105 200 170 70 105Z"/></g><g><path d="M200 140 320 200 200 260 80 200Z"/><path d="M80 200v42l120 60 120-60v-42"/></g><g transform="translate(0 92)"><path d="M200 210 310 265 200 320 90 265Z" opacity=".6"/></g></svg>
+      </div>
+    </div>
+  </div></section>
 
   <section id="work"><div class="wrap">
     <h2>Selected work</h2>
@@ -317,6 +351,65 @@ document.getElementById('pgrid').addEventListener('click',e=>{const b=e.target.c
 lb.addEventListener('click',e=>{if(!e.target.closest('a'))lb.classList.remove('on')});
 addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 addEventListener('hashchange',show);show();
+}
+</script>
+<script src="three.min.js"></script>
+<script>
+{
+const sec=document.getElementById('process'),cv=document.getElementById('gl'),bar=document.getElementById('bar'),lis=[...document.querySelectorAll('#steps li')];
+let ok=false,R,S,C,G=[],cur=0,tgt=0,drag=0,visible=false,lastW=0,lastH=0;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},lerp=(a,b,t)=>a+(b-a)*t;
+try{
+ if(!window.THREE)throw 0;
+ R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+ S=new THREE.Scene();C=new THREE.PerspectiveCamera(26,1,.1,100);
+ const pr=document.createElement('i');document.body.appendChild(pr);const col=v=>{pr.style.color='var('+v+')';return getComputedStyle(pr).color},ink=col('--ink'),acc=col('--acc');pr.remove();
+ S.add(new THREE.AmbientLight(0xffffff,.5));
+ const sun=new THREE.DirectionalLight(0xfff1de,.55);sun.position.set(6,10,7);S.add(sun);
+ const stone=0xc9c2b4,glass=0x2c2b29;
+ const root=new THREE.Group();S.add(root);
+ // layers: size, centre, explode distance
+ const L=[{w:6.4,h:.3,d:4.4,x:0,y:.15,e:0},{w:5.2,h:1.7,d:3.4,x:0,y:1.15,e:1.1},{w:5.2,h:1.4,d:3.4,x:1.1,y:2.7,e:2.4},{w:6.6,h:.16,d:4.6,x:.6,y:3.48,e:3.7}];
+ L.forEach((l,i)=>{
+  const g=new THREE.Group(),geo=new THREE.BoxGeometry(l.w,l.h,l.d);
+  const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:i==3?0x4a4743:stone,roughness:.9,transparent:true,opacity:0,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}));
+  const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:ink,transparent:true,opacity:.75}));
+  g.add(m,e);
+  if(i==1||i==2){ // glazing on the front face and side
+   const gl=new THREE.Mesh(new THREE.BoxGeometry(l.w*.62,l.h*.62,.06),new THREE.MeshStandardMaterial({color:glass,roughness:.2,transparent:true,opacity:0}));
+   gl.position.set(-l.w*.08,.0,l.d/2+.02);g.add(gl);
+   const gl2=gl.clone();gl2.material=gl.material.clone();gl2.geometry=new THREE.BoxGeometry(.06,l.h*.62,l.d*.55);gl2.position.set(l.w/2+.02,0,0);g.add(gl2);
+   m.userData.glass=[gl,gl2];
+  }
+  if(i==1){const door=new THREE.Mesh(new THREE.BoxGeometry(.7,1.2,.08),new THREE.MeshStandardMaterial({color:acc,roughness:.6,transparent:true,opacity:0}));door.position.set(l.w*.32,-.2,l.d/2+.03);g.add(door);m.userData.door=door}
+  g.position.set(l.x,l.y,0);g.userData={y:l.y,e:l.e};root.add(g);G.push({g,m,e});
+ });
+ root.position.set(-.5,0,0);
+ ok=true;
+}catch(err){document.getElementById('process').classList.add('no-gl')}
+function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!ok||(w===lastW&&h===lastH))return;lastW=w;lastH=h;R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
+function progress(){if(window.__forceP!=null)return window.__forceP;const r=sec.getBoundingClientRect(),t=sec.offsetHeight-innerHeight;return cl(-r.top/Math.max(1,t))}
+function draw(p){
+ const fill=ss(.18,.4,p),ex=ss(.45,.72,p),turn=p;
+ G.forEach(({g,m,e})=>{
+  g.position.y=g.userData.y+g.userData.e*ex*1.0;
+  m.material.opacity=fill;m.material.depthWrite=fill>.98;m.visible=fill>.01;
+  (m.userData.glass||[]).forEach(x=>{x.material.opacity=fill;x.visible=fill>.01});
+  if(m.userData.door){m.userData.door.material.opacity=fill;m.userData.door.visible=fill>.01}
+  e.material.opacity=.7+.3*ss(0,.15,p);
+ });
+ const az=lerp(-.62,.95,turn)+drag,el=lerp(.42,.34,ex),dist=lerp(19,25,ex),ty=lerp(2.0,3.8,ex);
+ C.position.set(Math.sin(az)*Math.cos(el)*dist,ty+Math.sin(el)*dist,Math.cos(az)*Math.cos(el)*dist);
+ C.lookAt(0,ty,0);R.render(S,C);
+}
+function step(p){const i=p<.24?0:p<.5?1:p<.78?2:3;lis.forEach((l,k)=>l.classList.toggle('on',k===i));bar.style.width=(p*100)+'%'}
+function tick(){if(visible||window.__forceP!=null){tgt=progress();cur+=(tgt-cur)*(matchMedia('(prefers-reduced-motion:reduce)').matches?1:.14);if(Math.abs(tgt-cur)<.0005)cur=tgt;step(cur);if(ok){size();draw(cur)}}requestAnimationFrame(tick)}
+new IntersectionObserver(es=>{visible=es[0].isIntersecting},{rootMargin:'200px'}).observe(sec);
+// drag to orbit
+let dx=null;cv.addEventListener('pointerdown',e=>{dx=e.clientX;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(dx!=null){drag+=(e.clientX-dx)*.008;dx=e.clientX}});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>dx=null));
+step(0);requestAnimationFrame(tick);
 }
 </script>
 </body>
