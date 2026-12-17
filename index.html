@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-skin="terracotta">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,9 +7,14 @@
 <meta name="claude:search" content="A one-page architecture portfolio website with a numbered project index, a photography gallery with a lightbox, project detail views, a downloadable PDF portfolio, an about section and contact links. Warm paper-white ground, terracotta accent and line-drawn axonometric illustration, in the style of a printed architecture portfolio book.">
 <meta name="description" content="Architecture portfolio of Shivang Madaan, M.Arch candidate at Virginia Tech.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f1ec,#191715);--paper:light-dark(#fbfaf7,#22201d);--ink:light-dark(#1d1b19,#ece8e1);--mute:light-dark(#6f6a63,#a39d94);--line:light-dark(#d9d3ca,#3a3631);--acc:light-dark(#a8432a,#e0805f);--block:light-dark(#8e3a25,#7a3322)}
+:root{color-scheme:light;--bg:light-dark(#f4f1ec,#191715);--paper:light-dark(#fbfaf7,#22201d);--ink:light-dark(#1d1b19,#ece8e1);--mute:light-dark(#6f6a63,#a39d94);--line:light-dark(#d9d3ca,#3a3631);--acc:light-dark(#a8432a,#e0805f);--block:light-dark(#8e3a25,#7a3322);--block2:#7f3220;--bline:#a65640;--on:#f4ece6;--onm:#e6d6cc;--hf:"Inter Tight",system-ui,sans-serif;--hw:500}
+/* THEMES: set data-skin on <html> to terracotta (default), maroon, swiss or mono */
+[data-skin=maroon]{--bg:light-dark(#ebe8e4,#1a1718);--paper:light-dark(#f7f5f2,#242021);--acc:light-dark(#6e2b35,#d08a94);--block:light-dark(#5e2630,#4a1f27);--block2:#4f1f28;--bline:#7c3d48;--on:#f3e9ea;--onm:#dcc6c9;--hf:"Fraunces",Georgia,serif;--hw:400}
+[data-skin=swiss]{--bg:light-dark(#ffffff,#121212);--paper:light-dark(#f4f4f4,#1c1c1c);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#666666,#a0a0a0);--line:light-dark(#e2e2e2,#333333);--acc:light-dark(#e2261c,#ff5a4f);--block:#151515;--block2:#222222;--bline:#3a3a3a;--on:#f5f5f5;--onm:#bdbdbd;--hw:600}
+[data-skin=mono]{--bg:light-dark(#efefed,#141414);--paper:light-dark(#fafafa,#1e1e1e);--ink:light-dark(#151515,#eeeeee);--mute:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#d6d6d4,#333333);--acc:light-dark(#151515,#eeeeee);--block:light-dark(#d9d9d6,#2a2a2a);--block2:light-dark(#cfcfcc,#232323);--bline:light-dark(#b9b9b6,#3a3a3a);--on:light-dark(#151515,#eeeeee);--onm:light-dark(#4d4d4d,#b0b0b0);--hw:400}
+[data-skin=mono] .btn.solid:hover{color:var(--bg)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
@@ -26,7 +31,7 @@ nav a:hover,nav a:focus-visible{color:var(--acc)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:min(78vh,720px);border-bottom:1px solid var(--line)}
 .hero .txt{padding:clamp(32px,6vw,80px) clamp(16px,4vw,40px);display:flex;flex-direction:column;justify-content:flex-end;gap:18px;max-width:620px;margin-left:auto;width:100%}
-.hero h1{font-size:clamp(38px,5.4vw,64px);line-height:1.02;font-weight:500;margin:0;letter-spacing:-.02em}
+.hero h1{font-size:clamp(38px,5.4vw,64px);line-height:1.02;font-weight:var(--hw);font-family:var(--hf);margin:0;letter-spacing:-.02em}
 .hero h1 span{color:var(--acc)}
 .hero p{margin:0;color:var(--mute);max-width:44ch;font-size:17px}
 .hero .art{background:var(--block);display:grid;place-items:center;padding:clamp(20px,4vw,56px)}
@@ -36,7 +41,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 .btn.solid{background:var(--ink);color:var(--bg)}
 .btn:hover{border-color:var(--acc);color:var(--acc)}.btn.solid:hover{background:var(--acc);color:#fff}
 section{padding:clamp(48px,8vw,96px) 0;border-bottom:1px solid var(--line)}
-h2{font-size:clamp(28px,3.4vw,40px);line-height:1.05;font-weight:500;margin:0 0 8px;letter-spacing:-.015em}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.05;font-weight:var(--hw);font-family:var(--hf);margin:0 0 8px;letter-spacing:-.015em}
 .sub{color:var(--mute);margin:0 0 36px;max-width:60ch}
 .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
 .card{text-decoration:none;display:flex;flex-direction:column;gap:10px}
@@ -51,7 +56,7 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.05;font-weight:500;margin:0 0 
 .ph img{position:absolute;inset:0}
 .pdf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
 .pdf .book{aspect-ratio:11/8.5;background:var(--paper);border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
-.pdf .book div:first-child{background:var(--block);display:flex;align-items:flex-end;padding:20px;color:#f4ece6;font-size:clamp(18px,2.4vw,26px);font-weight:500;line-height:1.1}
+.pdf .book div:first-child{background:var(--block);display:flex;align-items:flex-end;padding:20px;color:var(--on);font-size:clamp(18px,2.4vw,26px);font-weight:500;line-height:1.1}
 .pdf .book div:last-child{padding:20px;font-size:13px;color:var(--mute);display:flex;flex-direction:column;justify-content:center;gap:6px}
 .pdf .book b{color:var(--acc);font-weight:600;margin-right:6px}
 .files{display:grid;gap:10px;margin:20px 0 0;padding:0;list-style:none}
@@ -61,15 +66,15 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.05;font-weight:500;margin:0 0 
 .about .ph{aspect-ratio:4/5}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;margin-top:28px}
 .facts dt{font-size:13px;color:var(--mute)}.facts dd{margin:2px 0 0;font-weight:500}
-.photo{background:var(--block);color:#f4ece6;border:0}
+.photo{background:var(--block);color:var(--on);border:0}
 .photo .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
-.photo p{color:#e6d6cc;max-width:52ch;margin:0}
-.photo .btn{border-color:#f4ece6;color:#f4ece6}.photo .btn:hover{background:#f4ece6;color:var(--block)}
+.photo p{color:var(--onm);max-width:52ch;margin:0}
+.photo .btn{border-color:var(--on);color:var(--on)}.photo .btn:hover{background:var(--on);color:var(--block)}
 .pgrid{columns:3 260px;column-gap:14px;margin-top:36px}
 .pgrid figure{margin:0 0 14px;break-inside:avoid}
-.pgrid .ph{background:#7f3220;border-color:#a65640;color:#e6d6cc}.pgrid .ph.empty span{background:#7f3220}
-.pgrid .ph.empty::before{background:linear-gradient(to top right,transparent calc(50% - .5px),#a65640 50%,transparent calc(50% + .5px))}
-.pgrid figcaption{color:#e6d6cc}
+.pgrid .ph{background:var(--block2);border-color:var(--bline);color:var(--onm)}.pgrid .ph.empty span{background:var(--block2)}
+.pgrid .ph.empty::before{background:linear-gradient(to top right,transparent calc(50% - .5px),var(--bline) 50%,transparent calc(50% + .5px))}
+.pgrid figcaption{color:var(--onm)}
 .pgrid button{all:unset;display:block;width:100%;cursor:zoom-in}
 .lb{position:fixed;inset:0;z-index:9;background:rgba(15,12,10,.94);display:none;place-items:center;padding:24px}
 .lb.on{display:grid}.lb img{max-width:100%;max-height:88vh;width:auto;height:auto;object-fit:contain}
@@ -86,7 +91,7 @@ body.proj #home{display:none}body.proj #project{display:block}
 .back:hover{color:var(--acc)}
 .phead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:end;margin:12px 0 28px}
 .phead .big{font-size:clamp(72px,12vw,150px);line-height:.8;font-weight:600;color:var(--acc);letter-spacing:-.04em}
-.phead h1{font-size:clamp(30px,4vw,50px);line-height:1.05;font-weight:500;margin:0;letter-spacing:-.015em}
+.phead h1{font-size:clamp(30px,4vw,50px);line-height:1.05;font-weight:var(--hw);font-family:var(--hf);margin:0;letter-spacing:-.015em}
 .phead p{margin:6px 0 0;color:var(--mute)}
 .pbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,64px);margin-top:36px}
 .meta{display:grid;gap:14px;align-content:start;font-size:15px}
@@ -119,7 +124,7 @@ figcaption{font-size:13px;color:var(--mute);margin-top:6px}
       <div class="cta"><a class="btn solid" href="#work">See the work</a><a class="btn" href="portfolio.pdf">Download portfolio (PDF)</a></div>
     </div>
     <div class="art" aria-hidden="true">
-      <svg viewBox="40 25 320 435" fill="none" stroke="#f1dcd2" stroke-width="1.3" stroke-linejoin="round">
+      <svg viewBox="40 25 320 435" fill="none" stroke="currentColor" style="color:var(--on)" stroke-width="1.3" stroke-linejoin="round">
         <!-- exploded axonometric: roof, upper floor, ground floor -->
         <g opacity=".55"><path d="M200 40 330 105 200 170 70 105Z"/><path d="M70 105v8l130 65 130-65v-8"/></g>
         <g><path d="M200 140 320 200 200 260 80 200Z"/><path d="M80 200v42l120 60 120-60v-42"/><path d="M200 260v42"/>
@@ -180,7 +185,7 @@ figcaption{font-size:13px;color:var(--mute);margin-top:6px}
   <div id="pview"></div>
 </div></main>
 
-<div class="lb" id="lb" role="dialog" aria-label="Photo"><figure style="margin:0"><img id="lbimg" alt=""><p id="lbcap"></p><p><a href="https://madaanshivang.darkroom.com/" style="color:#f0c9b8">Buy a print</a></p></figure></div>
+<div class="lb" id="lb" role="dialog" aria-label="Photo"><figure style="margin:0"><img id="lbimg" alt=""><p id="lbcap"></p><p><a href="https://madaanshivang.darkroom.com/" style="color:#ddd">Buy a print</a></p></figure></div>
 <footer id="contact"><div class="wrap row">
   <div><h2>Contact</h2><p class="note">Email and LinkedIn go here before the site goes live.</p></div>
   <div class="links">
