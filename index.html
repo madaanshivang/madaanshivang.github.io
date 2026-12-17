@@ -174,7 +174,7 @@ figcaption{font-size:13px;color:var(--mute);margin-top:6px}
   </div></section>
 
   <section class="photo" id="photography"><div class="wrap">
-    <div><h2>Photography</h2><p>Buildings, details and light across India, Singapore and Virginia, shot on a Fujifilm X-T3.</p></div>
+    <div><h2>Photography</h2><p>Buildings, details and construction sites in India and Virginia, shot on a Fujifilm X-T3.</p></div>
     <div class="pgrid" id="pgrid"></div>
     <div class="row" style="align-items:center;margin-top:20px"><p>Prints of selected photographs are available.</p><a class="btn" href="https://madaanshivang.darkroom.com/">Buy a print</a></div>
   </div></section>
@@ -234,18 +234,18 @@ const P=[
 ];
 /* ---- PHOTOGRAPHY: files in photos/. r = width/height of the photo (or "p", "l", "s"). ---- */
 const PH=[
- {s:"photos/photo-01.jpg",r:"1333/2000",c:"Qutub complex, Delhi"},
- {s:"photos/photo-02.jpg",r:"2000/1333",c:"Kazan hotel courtyard (Idea Designers project, built)"},
- {s:"photos/photo-03.jpg",r:"1333/2000",c:"Virginia Tech campus, Blacksburg, Virginia"},
- {s:"photos/photo-04.jpg",r:"1333/2000",c:"Lotus Temple, New Delhi"},
- {s:"photos/photo-05.jpg",r:"1333/2000",c:"Spiral stair, Kasauli, Himachal Pradesh"},
- {s:"photos/photo-06.jpg",r:"2000/1333",c:"Towers at dusk, Singapore"},
- {s:"photos/photo-07.jpg",r:"1333/2000",c:"Viceregal Lodge (Indian Institute of Advanced Study), Shimla"},
- {s:"photos/photo-08.jpg",r:"1333/2000",c:"Carved stone detail, Delhi"},
- {s:"photos/photo-09.jpg",r:"1333/2000",c:"Jewel Changi, Singapore"},
- {s:"photos/photo-10.jpg",r:"1258/2000",c:"Brick and shadow, Blacksburg, Virginia"},
- {s:"photos/photo-11.jpg",r:"1333/2000",c:"Stone house, Kasauli, Himachal Pradesh"},
- {s:"photos/photo-12.jpg",r:"1333/2000",c:"Thatch and timber detail, Kazan hotel (Idea Designers project)"}
+ {s:"photos/gallery-01.jpg",r:"1333/2000",c:"Virginia Tech campus, Blacksburg, Virginia"},
+ {s:"photos/gallery-02.jpg",r:"2000/1333",c:"Vaulted hall, Site under construction, Idea Designers project, 2024"},
+ {s:"photos/gallery-03.jpg",r:"2000/1333",c:"Timber-frame building, Himachal Pradesh"},
+ {s:"photos/gallery-04.jpg",r:"1333/2000",c:"Church tower, Blacksburg, Virginia"},
+ {s:"photos/gallery-05.jpg",r:"2000/1333",c:"Thatch roof going up, Site under construction, Idea Designers project, 2024"},
+ {s:"photos/gallery-06.jpg",r:"1333/2000",c:"Porch colonnade, Blacksburg, Virginia"},
+ {s:"photos/gallery-07.jpg",r:"2000/1333",c:"Ceiling detail, Site under construction, Idea Designers project, 2024"},
+ {s:"photos/gallery-08.jpg",r:"1258/2000",c:"Brick and shadow, Blacksburg, Virginia"},
+ {s:"photos/gallery-09.jpg",r:"2000/1333",c:"Stone seat and fountain, Site under construction, Idea Designers project, 2024"},
+ {s:"photos/gallery-10.jpg",r:"1333/2000",c:"Stone church, Blacksburg, Virginia"},
+ {s:"photos/gallery-11.jpg",r:"1333/2000",c:"Arched facade, Site under construction, Idea Designers project, 2024"},
+ {s:"photos/gallery-12.jpg",r:"2000/1334",c:"Thatch, Site under construction, Idea Designers project, 2024"}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ph=(src,label)=>src?`<div class="ph"><img src="${esc(src)}" alt="${esc(label)}" loading="lazy"></div>`:`<div class="ph empty"><span>${esc(label)}</span></div>`;
