@@ -22,14 +22,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",
 a{color:inherit}
 img{display:block;width:100%;height:100%;object-fit:cover}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
 .mark{font-weight:600;text-decoration:none;letter-spacing:.01em}
 nav{display:flex;gap:clamp(12px,3vw,28px);font-size:15px}
 nav a{text-decoration:none;color:var(--mute);padding:10px 0}
 nav a:hover,nav a:focus-visible{color:var(--acc)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:min(78vh,720px);border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:min(78vh,720px)}
 .hero .txt{padding:clamp(32px,6vw,80px) clamp(16px,4vw,40px);display:flex;flex-direction:column;justify-content:flex-end;gap:18px;max-width:620px;margin-left:auto;width:100%}
 .hero h1{font-size:clamp(38px,5.4vw,64px);line-height:1.02;font-weight:var(--hw);font-family:var(--hf);margin:0;letter-spacing:-.02em}
 .hero h1 span{color:var(--acc)}
@@ -40,7 +40,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--ink);text-decoration:none;font-weight:500;font-size:15px}
 .btn.solid{background:var(--ink);color:var(--bg)}
 .btn:hover{border-color:var(--acc);color:var(--acc)}.btn.solid:hover{background:var(--acc);color:#fff}
-section{padding:clamp(48px,8vw,96px) 0;border-bottom:1px solid var(--line)}
+section{padding:clamp(48px,8vw,96px) 0}
 h2{font-size:clamp(28px,3.4vw,40px);line-height:1.05;font-weight:var(--hw);font-family:var(--hf);margin:0 0 8px;letter-spacing:-.015em}
 .sub{color:var(--mute);margin:0 0 36px;max-width:60ch}
 .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
