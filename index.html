@@ -337,7 +337,7 @@ function grid(){big.classList.remove('z');big.classList.add('g');$('#num').textC
 const shut=()=>history.state?.gallery?history.back():big.close();
 document.addEventListener('click',e=>{
   const b=e.target.closest('main [data-big],main [data-ref],main [data-all]');if(!b)return;
-  load(b.closest('main'));big.showModal();history.pushState({gallery:1},'');
+  load(b.closest('main'));big.showModal();big.focus();history.pushState({gallery:1},'');
   b.dataset.all!==undefined?grid():go(L.findIndex(x=>x.f===(b.dataset.big||b.dataset.ref)));
 });
 addEventListener('popstate',()=>big.open&&big.close());
