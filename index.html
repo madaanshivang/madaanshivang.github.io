@@ -1,403 +1,183 @@
 <!DOCTYPE html>
-<html lang="en" data-skin="terracotta">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shivang Madaan, Architecture Portfolio</title>
-<meta name="claude:search" content="A one-page architecture portfolio website with a numbered project index, a photography gallery with a lightbox, project detail views, a downloadable PDF portfolio, an about section and contact links. Warm paper-white ground, terracotta accent and line-drawn axonometric illustration, in the style of a printed architecture portfolio book.">
+<title>Shivang Madaan</title>
 <meta name="description" content="Architecture portfolio of Shivang Madaan, M.Arch candidate at Virginia Tech.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:light-dark(#f4f1ec,#191715);--paper:light-dark(#fbfaf7,#22201d);--ink:light-dark(#1d1b19,#ece8e1);--mute:light-dark(#6f6a63,#a39d94);--line:light-dark(#d9d3ca,#3a3631);--acc:light-dark(#a8432a,#e0805f);--block:light-dark(#8e3a25,#7a3322);--block2:#7f3220;--bline:#a65640;--on:#f4ece6;--onm:#e6d6cc;--hf:"Hanken Grotesk",system-ui,sans-serif;--hw:500}
-/* THEMES: set data-skin on <html> to terracotta (default), maroon, swiss or mono */
-[data-skin=maroon]{--bg:light-dark(#ebe8e4,#1a1718);--paper:light-dark(#f7f5f2,#242021);--acc:light-dark(#6e2b35,#d08a94);--block:light-dark(#5e2630,#4a1f27);--block2:#4f1f28;--bline:#7c3d48;--on:#f3e9ea;--onm:#dcc6c9;--hf:"Fraunces",Georgia,serif;--hw:400}
-[data-skin=swiss]{--bg:light-dark(#ffffff,#121212);--paper:light-dark(#f4f4f4,#1c1c1c);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#666666,#a0a0a0);--line:light-dark(#e2e2e2,#333333);--acc:light-dark(#e2261c,#ff5a4f);--block:#151515;--block2:#222222;--bline:#3a3a3a;--on:#f5f5f5;--onm:#bdbdbd;--hw:600}
-[data-skin=mono]{--bg:light-dark(#efefed,#141414);--paper:light-dark(#fafafa,#1e1e1e);--ink:light-dark(#151515,#eeeeee);--mute:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#d6d6d4,#333333);--acc:light-dark(#151515,#eeeeee);--block:light-dark(#d9d9d6,#2a2a2a);--block2:light-dark(#cfcfcc,#232323);--bline:light-dark(#b9b9b6,#3a3a3a);--on:light-dark(#151515,#eeeeee);--onm:light-dark(#4d4d4d,#b0b0b0);--hw:400}
-[data-skin=mono] .btn.solid:hover{color:var(--bg)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-img{display:block;width:100%;height:100%;object-fit:cover}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
-.mark{font-weight:600;text-decoration:none;letter-spacing:.01em}
-nav{display:flex;gap:clamp(12px,3vw,28px);font-size:15px}
-nav a{text-decoration:none;color:var(--mute);padding:10px 0}
-nav a:hover,nav a:focus-visible{color:var(--acc)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:min(78vh,720px)}
-.hero .txt{padding:clamp(32px,6vw,80px) clamp(16px,4vw,40px);display:flex;flex-direction:column;justify-content:flex-end;gap:18px;max-width:620px;margin-left:auto;width:100%}
-.hero h1{font-size:clamp(38px,5.4vw,64px);line-height:1.02;font-weight:var(--hw);font-family:var(--hf);margin:0;letter-spacing:-.02em}
-.hero h1 span{color:var(--acc)}
-.hero p{margin:0;color:var(--mute);max-width:44ch;font-size:17px}
-.hero .art{background:var(--block);display:grid;place-items:center;padding:clamp(20px,4vw,56px)}
-.hero .art svg{width:min(100%,520px);height:auto}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--ink);text-decoration:none;font-weight:500;font-size:15px}
-.btn.solid{background:var(--ink);color:var(--bg)}
-.btn:hover{border-color:var(--acc);color:var(--acc)}.btn.solid:hover{background:var(--acc);color:#fff}
-section{padding:clamp(48px,8vw,96px) 0}
-h2{font-size:clamp(28px,3.4vw,40px);line-height:1.05;font-weight:var(--hw);font-family:var(--hf);margin:0 0 8px;letter-spacing:-.015em}
-.sub{color:var(--mute);margin:0 0 36px;max-width:60ch}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 16px}
-.card{text-decoration:none;display:flex;flex-direction:column;gap:10px}
-.card .n{font-size:30px;font-weight:600;line-height:1;color:var(--acc)}
-.card .ph{aspect-ratio:3/5}
-.card h3{font-size:15px;line-height:1.3;margin:0;font-weight:600}
-.card ul{margin:0;padding:0;list-style:none;font-size:13.5px;color:var(--mute);line-height:1.45}
-.card:hover .ph,.card:focus-visible .ph{outline:2px solid var(--acc);outline-offset:-2px}
-.ph{background:var(--paper);border:1px solid var(--line);position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:13px;padding:12px}
-.ph.empty::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - .5px),var(--line) 50%,transparent calc(50% + .5px))}
-.ph.empty span{position:relative;background:var(--paper);padding:4px 8px}
-.ph img{position:absolute;inset:0}
-.pdf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.pdf .book{aspect-ratio:11/8.5;background:var(--paper);border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
-.pdf .book div:first-child{background:var(--block);display:flex;align-items:flex-end;padding:20px;color:var(--on);font-size:clamp(18px,2.4vw,26px);font-weight:500;line-height:1.1}
-.pdf .book div:last-child{padding:20px;font-size:13px;color:var(--mute);display:flex;flex-direction:column;justify-content:center;gap:6px}
-.pdf .book b{color:var(--acc);font-weight:600;margin-right:6px}
-.files{display:grid;gap:10px;margin:20px 0 0;padding:0;list-style:none}
-.files li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:10px;flex-wrap:wrap}
-.files small{color:var(--mute)}
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,64px)}
-.about .ph{aspect-ratio:4/5}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;margin-top:28px}
-.facts dt{font-size:13px;color:var(--mute)}.facts dd{margin:2px 0 0;font-weight:500}
-.photo{background:var(--block);color:var(--on);border:0}
-.photo .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
-.photo p{color:var(--onm);max-width:52ch;margin:0}
-.photo .btn{border-color:var(--on);color:var(--on)}.photo .btn:hover{background:var(--on);color:var(--block)}
-.pgrid{columns:3 260px;column-gap:14px;margin-top:36px}
-.pgrid figure{margin:0 0 14px;break-inside:avoid}
-.pgrid .ph{background:var(--block2);border-color:var(--bline);color:var(--onm)}.pgrid .ph.empty span{background:var(--block2)}
-.pgrid .ph.empty::before{background:linear-gradient(to top right,transparent calc(50% - .5px),var(--bline) 50%,transparent calc(50% + .5px))}
-.pgrid figcaption{color:var(--onm)}
-.pgrid button{all:unset;display:block;width:100%;cursor:zoom-in}
-.lb{position:fixed;inset:0;z-index:9;background:rgba(15,12,10,.94);display:none;place-items:center;padding:24px}
-.lb.on{display:grid}.lb img{max-width:100%;max-height:88vh;width:auto;height:auto;object-fit:contain}
-.lb p{color:#ddd;text-align:center;margin:10px 0 0;font-size:14px}
-footer{padding:48px 0 64px}
-footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
-.links{display:flex;flex-wrap:wrap;gap:20px}
-.note{font-size:13px;color:var(--mute)}
-/* project view */
-#project{display:none}
-#pview>.ph{aspect-ratio:2/1}
-body.proj #home{display:none}body.proj #project{display:block}
-.back{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);text-decoration:none;font-size:15px}
-.back:hover{color:var(--acc)}
-.phead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:end;margin:12px 0 28px}
-.phead .big{font-size:clamp(72px,12vw,150px);line-height:.8;font-weight:600;color:var(--acc);letter-spacing:-.04em}
-.phead h1{font-size:clamp(30px,4vw,50px);line-height:1.05;font-weight:var(--hw);font-family:var(--hf);margin:0;letter-spacing:-.015em}
-.phead p{margin:6px 0 0;color:var(--mute)}
-.pbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,64px);margin-top:36px}
-.meta{display:grid;gap:14px;align-content:start;font-size:15px}
-.meta dt{font-size:13px;color:var(--mute)}.meta dd{margin:0}
-.lede{font-size:18px;margin:0 0 16px;max-width:62ch}
-.pbody p{max-width:66ch}
-.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px;margin-top:48px;align-items:start}.gal .full{grid-column:1/-1}.gal .ph.dr{background:#fff;border:1px solid var(--line)}.gal .ph.dr img{object-fit:contain}
-.gal figure{margin:0}.gal .wide{grid-column:1/-1}
-
-figcaption{font-size:13px;color:var(--mute);margin-top:6px}
-.pager{display:flex;justify-content:space-between;gap:16px;margin-top:56px;padding-top:20px;border-top:1px solid var(--line)}
-.pager a{text-decoration:none;max-width:45%}.pager small{display:block;color:var(--mute)}
-
-/* modern pass: Hanken Grotesk, rounded floating panels, pill buttons, softer rhythm */
-:root{--r:20px}
-body{letter-spacing:-.005em}
-header{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px) saturate(1.2)}
-header .wrap{height:64px}.mark{font-weight:700;letter-spacing:-.02em}
-nav a{font-weight:500}nav a:hover{color:var(--ink)}
-.btn{border-radius:999px;min-height:48px;padding:0 24px;font-weight:600;transition:background .2s,color .2s,border-color .2s,transform .2s}
-.btn:hover{transform:translateY(-1px)}
-.hero{margin:8px clamp(10px,1.6vw,20px) 0;gap:clamp(10px,1.4vw,18px);min-height:min(82vh,780px);align-items:stretch}
-.hero .txt{padding:clamp(28px,5vw,72px) clamp(8px,3vw,36px);gap:22px;justify-content:flex-end}
-.hero h1{font-size:clamp(42px,5.4vw,78px);line-height:.98;font-weight:600;letter-spacing:-.04em}
-.hero p{font-size:clamp(17px,1.5vw,20px);line-height:1.5}
-.hero .art{border-radius:var(--r);background:var(--block)}
-.hero .art svg{width:min(100%,560px)}
-section{padding:clamp(64px,9vw,120px) 0}
-h2{font-size:clamp(32px,4.2vw,56px);font-weight:600;letter-spacing:-.035em;line-height:1}
-.sub{font-size:17px;margin-bottom:44px}
-.grid{gap:clamp(12px,1.6vw,22px)}
-.card{gap:12px}
-.card .n{font-size:15px;font-weight:600;line-height:1;color:var(--acc);display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1.5px solid currentColor;border-radius:50%}
-.card .ph{border-radius:14px;border:0;background:color-mix(in srgb,var(--ink) 6%,var(--paper));transition:transform .35s,box-shadow .35s}
-.card:hover .ph,.card:focus-visible .ph{outline:0;transform:translateY(-6px);box-shadow:0 22px 40px -22px rgba(30,20,12,.45)}
-.card h3{font-size:16px;font-weight:600;letter-spacing:-.015em}
-.card ul{font-size:13.5px}
-.pdf .book{border-radius:16px;overflow:hidden;border:0}
-.files li{border-top-color:color-mix(in srgb,var(--ink) 14%,transparent)}
-.files a{font-weight:600}
-.about .ph{border-radius:var(--r)}
-.facts dt{font-weight:500}
-.lede{font-size:clamp(20px,2vw,26px);line-height:1.35;letter-spacing:-.02em;font-weight:500}
-.photo{margin:0 clamp(10px,1.6vw,20px);border-radius:28px;background:var(--block)}
-.pgrid .ph{border-radius:14px;border:0}
-.photo h2{color:var(--on)}
-footer{padding:72px 0 80px}
-.phead h1{font-weight:600;letter-spacing:-.035em}
-.gal .ph,#pview>.ph{border-radius:16px;border:0}
-.meta dt{font-weight:500}
-@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.hero{grid-template-columns:1fr}.hero .txt{margin:0;max-width:none}.hero .art{min-height:320px}}
-@media(max-width:700px){.pdf,.about,.pbody{grid-template-columns:1fr}.about .ph{max-width:320px}nav a.opt{display:none}}
-@media(max-width:480px){.hero h1{font-size:44px}.card .n{width:32px;height:32px}}
-@media(max-width:600px){.gal{grid-template-columns:1fr}}
-@media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gal{grid-template-columns:1fr}.phead{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.scrollmodel{height:420vh;padding:0;position:relative}
-.scrollmodel .sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
-.sm-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(16px,4vw,56px);align-items:center;width:100%}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.steps li{display:grid;gap:4px;padding:12px 0 12px 22px;border-left:2px solid var(--line);opacity:.38;transition:opacity .35s,border-color .35s}
-.steps li b{font-size:clamp(26px,3.4vw,44px);letter-spacing:-.02em;font-weight:500;line-height:1.05}
-.steps li span{font-size:16px;color:var(--mute);max-width:36ch;max-height:0;overflow:hidden;transition:max-height .4s}
-.steps li.on{opacity:1;border-color:var(--acc)}.steps li.on span{max-height:120px}
-.bar{height:2px;background:var(--line);margin:22px 0 0 22px;max-width:260px}.bar i{display:block;height:100%;width:0;background:var(--acc)}
-.sm-stage{position:relative;height:min(78vh,720px);touch-action:pan-y}
-.sm-stage canvas{width:100%;height:100%;display:block}
-.sm-fallback{display:none;position:absolute;inset:0;margin:auto;width:70%;height:90%;color:var(--ink)}
-.no-gl .sm-stage canvas{display:none}.no-gl .sm-fallback{display:block}
-@media(max-width:800px){.sm-grid{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:center;gap:0}.sm-stage{height:52vh}.steps li:not(.on){display:none}.steps li{padding:4px 0 4px 16px}.bar{margin-left:16px}}
-@media(prefers-reduced-motion:reduce){.steps li,.steps li span{transition:none}}
-.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
-.zb{position:fixed;inset:0;z-index:10;background:rgba(15,12,10,.95);display:none;overflow:auto;padding:16px;text-align:center}
-.zb.on{display:block}.zb img{max-width:96vw;max-height:90vh;cursor:zoom-in;background:#fff}
-.zb.z img{max-width:none;max-height:none;width:220vw;cursor:zoom-out}.zb p{color:#ddd;font-size:14px;margin:8px 0 0}
-.gal img{cursor:zoom-in}
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1400px;padding:0 32px;background:#fff;color:#1a1a1a;font:16px/1.55 "Hanken Grotesk",Helvetica,Arial,sans-serif}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid #1a1a1a;outline-offset:3px}
+img{display:block;width:100%;height:auto}
+header,footer{display:flex;flex-wrap:wrap;gap:8px 28px;padding:28px 0}
+header a:first-child{font-weight:600;margin-right:auto}
+footer{margin-top:72px;color:#666}
+h1{font-size:32px;line-height:1.2;font-weight:600;letter-spacing:-.01em;margin:40px 0 20px;text-wrap:balance}
+p{margin:0 0 12px;max-width:62ch}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:44px 24px;margin-top:40px}
+.grid img{aspect-ratio:4/3;object-fit:cover;margin-bottom:12px}
+.grid b{display:block;font-weight:600}.grid span,figcaption,dt{color:#666}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:36px}
+dl{margin:0}dl div{display:grid;grid-template-columns:90px 1fr;margin-bottom:4px}dd{margin:0}
+.row{display:flex;gap:20px;align-items:flex-start;margin-bottom:28px}
+figure{margin:0;min-width:0}
+figure button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+figcaption{font-size:13px;margin-top:8px}
+.next{margin-top:48px}
+#big{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;background:#fff;overflow:auto}
+#big img{width:100vw;height:calc(100vh - 48px);object-fit:contain;cursor:zoom-in}
+#big.z img{width:auto;max-width:none;height:auto;min-width:160vw;cursor:zoom-out}
+#big div{position:sticky;left:0;bottom:0;width:100vw;height:48px;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 24px;background:#fff;color:#666;font-size:13px}
+#big div button{font:inherit;color:#1a1a1a;background:none;border:0;padding:12px 0;cursor:pointer}
+@media(max-width:700px){body{padding:0 18px}header,footer{gap:4px 18px;padding:20px 0}header a:first-child{width:100%}h1{margin-top:24px}.grid,.info{grid-template-columns:1fr}.grid{gap:32px}.row{flex-direction:column;max-width:none!important;gap:24px;margin-bottom:24px}.row figure{flex:none!important;width:100%}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <a class="mark" href="#top">Shivang Madaan</a>
-  <nav><a href="#work">Work</a><a class="opt" href="#photography">Photography</a><a class="opt" href="#portfolio">PDF</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-</div></header>
+<header><a href="#">Shivang Madaan</a><a href="#">Work</a><a href="#photography">Photography</a><a href="#about">About</a></header>
 
-<main id="home">
-  <div class="hero" id="top">
-    <div class="txt">
-      <h1>Shivang Madaan<br><span>Architecture</span></h1>
-      <p>M.Arch candidate at Virginia Tech, graduating May 2027. Design-build, construction documentation, measured survey and architectural photography.</p>
-      <div class="cta"><a class="btn solid" href="#work">See the work</a><a class="btn" href="portfolio.pdf">Download portfolio (PDF)</a></div>
-    </div>
-    <div class="art" aria-hidden="true">
-      <svg viewBox="40 25 320 435" fill="none" stroke="currentColor" style="color:var(--on)" stroke-width="1.3" stroke-linejoin="round">
-        <!-- exploded axonometric: roof, upper floor, ground floor -->
-        <g opacity=".55"><path d="M200 40 330 105 200 170 70 105Z"/><path d="M70 105v8l130 65 130-65v-8"/></g>
-        <g><path d="M200 140 320 200 200 260 80 200Z"/><path d="M80 200v42l120 60 120-60v-42"/><path d="M200 260v42"/>
-          <path d="M110 215v30M140 230v30M170 245v30M230 245v30M260 230v30M290 215v30" opacity=".7"/>
-          <path d="M200 160 290 205 200 250 110 205Z" stroke-dasharray="3 4" opacity=".6"/></g>
-        <g transform="translate(0 92)"><path d="M200 210 310 265 200 320 90 265Z" opacity=".7"/><path d="M90 265v34l110 55 110-55v-34" opacity=".7"/>
-          <path d="M150 240v80M250 240v80" stroke-dasharray="2 5" opacity=".5"/></g>
-        <path d="M200 170v-12M200 302v10" stroke-dasharray="2 4"/>
-        
-      </svg>
-    </div>
-  </div>
-
-  <section class="scrollmodel" id="process" aria-label="From sketch to built, an animated 3D model"><div class="sticky">
-    <div class="wrap sm-grid">
-      <div class="sm-text">
-        <p class="eyebrow">How a project moves</p>
-        <ol class="steps" id="steps">
-          <li><b>Sketch</b><span>Every project starts as lines on paper.</span></li>
-          <li><b>Model</b><span>Then a Revit model: volumes, openings, a cantilever.</span></li>
-          <li><b>Build</b><span>Taken apart into the layers that get fabricated and built.</span></li>
-          <li><b>Document</b><span>Drawn as the sets that go to site. Scroll on, or turn the model by hand.</span></li>
-        </ol>
-        <div class="bar"><i id="bar"></i></div>
-      </div>
-      <div class="sm-stage"><canvas id="gl" aria-hidden="true"></canvas>
-        <svg class="sm-fallback" viewBox="40 25 320 435" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><g opacity=".45"><path d="M200 40 330 105 200 170 70 105Z"/></g><g><path d="M200 140 320 200 200 260 80 200Z"/><path d="M80 200v42l120 60 120-60v-42"/></g><g transform="translate(0 92)"><path d="M200 210 310 265 200 320 90 265Z" opacity=".6"/></g></svg>
-      </div>
-    </div>
-  </div></section>
-
-  <section id="work"><div class="wrap">
-    <h2>Selected work</h2>
-    <p class="sub">Eight projects from practice in India and graduate study at Virginia Tech. The thesis, Quiet by Layers, is in progress.</p>
-    <div class="grid" id="cards"></div>
-  </div></section>
-
-  <section id="portfolio"><div class="wrap pdf">
-    <div class="book" aria-hidden="true"><div>Selected Works<br>2022–2027</div><div id="toc"></div></div>
-    <div>
-      <h2>Portfolio PDF</h2>
-      <p class="sub" style="margin-bottom:0">The full portfolio, 23 pages, sized for email.</p>
-      <ul class="files">
-        <li><a href="portfolio.pdf">Full portfolio</a><small>23 pages, 8.7 MB</small></li>
-      </ul>
-    </div>
-  </div></section>
-
-  <section id="about"><div class="wrap about">
-    <div class="ph empty"><span>Portrait photo</span></div>
-    <div>
-      <h2>About</h2>
-      <p class="lede">I am an architectural designer and an M.Arch candidate at Virginia Tech, graduating in May 2027. I am from Jalandhar, India, and studied and began practice in Amritsar.</p>
-      <p>In summer 2026 I was a student designer at Virginia Tech’s Community Design Assistance Center (CDAC), working on projects in three Virginia communities: a memorial path at the Reynolds Homestead in Critz, the reconstruction of the Buckingham Training School (a Rosenwald School) and the Ellis Acres Park master plan in Dillwyn, and a site master plan for Downtown Greens in Fredericksburg. Before Virginia Tech, I spent more than eighteen months at Idea Designers in Amritsar, where I was project architect on Kazan, a hotel and restaurant completed in 2025.</p>
-      <p>This fall I worked on the FutureHAUS design-build studio, building a full-scale bathroom mockup. My thesis, Quiet by Layers, asks whether sound can order a building. I photograph buildings and monuments with a Fujifilm X-T3.</p>
-      <dl class="facts">
-        <div><dt>Education</dt><dd>M.Arch, Virginia Tech (2025–May 2027, expected)<br>B.Arch, Guru Nanak Dev University, Amritsar (2019–2024)</dd></div>
-        <div><dt>Software</dt><dd>Revit, AutoCAD, Rhino, Grasshopper, Fusion 360, SketchUp, Enscape, InDesign, Photoshop, Lightroom</dd></div>
-        <div><dt>Practice</dt><dd>Student Designer, CDAC, Virginia Tech (May–Aug 2026)<br>Architect, Idea Designers, Amritsar (Dec 2023–Jul 2025)<br>Architecture Intern, Idea Designers, Amritsar (Jul 2022–Jan 2023)</dd></div>
-        <div><dt>Looking for</dt><dd>Architectural designer roles in the US from summer 2027</dd></div>
-      </dl>
-    </div>
-  </div></section>
-
-  <section class="photo" id="photography"><div class="wrap">
-    <div><h2>Photography</h2><p>Buildings, details and construction sites in India and Virginia, shot on a Fujifilm X-T3.</p></div>
-    <div class="pgrid" id="pgrid"></div>
-    <div class="row" style="align-items:center;margin-top:20px"><p>Prints of selected photographs are available.</p><a class="btn" href="https://madaanshivang.darkroom.com/">Buy a print</a></div>
-  </div></section>
+<main id="v-home">
+<h1>Architectural designer, M.Arch candidate at Virginia Tech</h1>
+<div class="grid">
+<a href="#futurehaus"><img src="img/futurehaus/cover.jpg" width="1200" height="900" alt=""><b>FutureHAUS</b><span>Full-scale bathroom mockup, 2026</span></a>
+<a href="#kazan"><img src="img/kazan/cover.jpg" width="1200" height="900" alt=""><b>Kazan</b><span>Hotel and restaurant, 2025</span></a>
+<a href="#reboot"><img src="img/reboot/cover.jpg" width="1200" height="900" alt=""><b>Reboot</b><span>Drug rehab center, 2024</span></a>
+<a href="#quiet-by-layers"><img src="img/quiet-by-layers/cover.jpg" width="1200" height="900" alt=""><b>Quiet by Layers</b><span>M.Arch thesis, in progress, 2027</span></a>
+<a href="#jammu"><img src="img/jammu/cover.jpg" width="1200" height="900" alt=""><b>Jammu’s built heritage</b><span>Measured drawings, 2023</span></a>
+<a href="#robotic"><img src="img/robotic/cover.jpg" width="1200" height="900" alt=""><b>Robotic column</b><span>3D-printed by a robot arm, 2025</span></a>
+<a href="#squash"><img src="img/squash/cover.jpg" width="1200" height="900" alt=""><b>School squash courts</b><span>The Senior Study II, 2022</span></a>
+<a href="#residence"><img src="img/residence/cover.jpg" width="1200" height="900" alt=""><b>Construction drawings</b><span>Private residence and interiors, 2024</span></a>
+</div>
 </main>
 
-<main id="project"><div class="wrap" style="padding-top:20px;padding-bottom:80px">
-  <a class="back" href="#work">← All work</a>
-  <div id="pview"></div>
-</div></main>
+<main id="v-futurehaus" hidden>
+<h1>FutureHAUS</h1>
+<div class="info"><div><p>Virginia Tech’s FutureHAUS team is one of ten finalists building a house for the Housing Innovation Challenge, a design-and-build competition for affordable homes. In Fall 2026 the studio designed a Charlotte duplex and built a full-scale bathroom mockup.</p><p>I modeled the vanity in Revit and worked through the cutting layout with Mehrdad Karami. I learned to size joints to the measured plywood, not its label, and how structural insulated panels go together.</p></div><dl><div><dt>Role</dt><dd>Mockup fabrication, digital fabrication with Mehrdad Karami, the vanity, systems diagrams</dd></div><div><dt>Studio</dt><dd>B. Vance Studio, Virginia Tech</dd></div><div><dt>Location</dt><dd>Blacksburg, VA / Charlotte, NC</dd></div><div><dt>Year</dt><dd>Fall 2026</dd></div></dl></div>
+<div class="row"><figure style="flex:1.333"><button><img src="img/futurehaus/lead.jpg" width="2028" height="1521" alt="The finished mockup, with my vanity on the right" loading=lazy></button><figcaption>The finished mockup, with my vanity on the right</figcaption></figure></div>
+<div class="row"><figure style="flex:0.987"><button><img src="img/futurehaus/build1.jpg" width="623" height="631" alt="Building the mockup" loading=lazy></button><figcaption>Building the mockup</figcaption></figure><figure style="flex:0.989"><button><img src="img/futurehaus/build2.jpg" width="623" height="630" alt="Building the mockup" loading=lazy></button><figcaption>Building the mockup</figcaption></figure><figure style="flex:1.777"><button><img src="img/futurehaus/cnc.jpg" width="805" height="453" alt="Cutting the vanity parts" loading=lazy></button><figcaption>Cutting the vanity parts</figcaption></figure></div>
+<div class="row"><figure style="flex:1.067"><button><img src="img/futurehaus/model.jpg" width="775" height="726" alt="The mockup, with the wet wall and services exposed" loading=lazy></button><figcaption>The mockup, with the wet wall and services exposed</figcaption></figure><figure style="flex:1.991"><button><img src="img/futurehaus/section.jpg" width="1806" height="907" alt="Mockup section" loading=lazy></button><figcaption>Mockup section</figcaption></figure></div>
+<div class="row"><figure style="flex:1.605"><button><img src="img/futurehaus/systems.jpg" width="2427" height="1512" alt="Every service meets at one wet wall" loading=lazy></button><figcaption>Every service meets at one wet wall</figcaption></figure><figure style="flex:1.177"><button><img src="img/futurehaus/plan.jpg" width="1529" height="1299" alt="Mockup plan" loading=lazy></button><figcaption>Mockup plan</figcaption></figure></div>
+<div class="row"><figure style="flex:1.258"><button><img src="img/futurehaus/vanity.jpg" width="1487" height="1182" alt="The vanity, exploded" loading=lazy></button><figcaption>The vanity, exploded</figcaption></figure><figure style="flex:0.751"><button><img src="img/futurehaus/parts.jpg" width="340" height="453" alt="Parts and a drawer" loading=lazy></button><figcaption>Parts and a drawer</figcaption></figure><figure style="flex:0.751"><button><img src="img/futurehaus/assemble.jpg" width="340" height="453" alt="Assembled" loading=lazy></button><figcaption>Assembled</figcaption></figure></div>
+<div class="row"><figure style="flex:1.414"><button><img src="img/futurehaus/review.jpg" width="929" height="657" alt="Final review, Dec 9" loading=lazy></button><figcaption>Final review, Dec 9</figcaption></figure><figure style="flex:2.673"><button><img src="img/futurehaus/duplex.jpg" width="1494" height="559" alt="The Charlotte duplex. Render: FutureHAUS studio" loading=lazy></button><figcaption>The Charlotte duplex. Render: FutureHAUS studio</figcaption></figure></div>
+<p class="next"><a href="#kazan">Next: Kazan</a></p>
+</main>
+<main id="v-kazan" hidden>
+<h1>Kazan</h1>
+<div class="info"><div><p>Kazan is a hotel and restaurant that pairs classical architecture with modern amenities. Natural thatch roofs and bamboo structures sit above stone facades, ornate balustrades and arched openings.</p><p>I planned and drew the 2D set in AutoCAD, modeled the exterior in Revit and made the renders in Enscape, with regular site visits.</p></div><dl><div><dt>Role</dt><dd>Project architect: 2D drawings, 3D modeling, renders and site visits</dd></div><div><dt>Team</dt><dd>Vishal Ahuja, principal architect; Gursimrandeep and Shivang Madaan, project architects</dd></div><div><dt>Office</dt><dd>Idea Designers</dd></div><div><dt>Location</dt><dd>Amritsar, Punjab</dd></div><div><dt>Year</dt><dd>Completed 2025</dd></div></dl></div>
+<div class="row"><figure style="flex:1.500"><button><img src="img/kazan/lead.jpg" width="1917" height="1278" alt="Photo: Idea Designers" loading=lazy></button><figcaption>Photo: Idea Designers</figcaption></figure></div>
+<div class="row"><figure style="flex:2.574"><button><img src="img/kazan/ground.jpg" width="2800" height="1088" alt="Ground floor. Drawn at Idea Designers" loading=lazy></button><figcaption>Ground floor. Drawn at Idea Designers</figcaption></figure></div>
+<div class="row"><figure style="flex:1.327"><button><img src="img/kazan/stair.jpg" width="1182" height="891" alt="Entrance stair. Photo: Idea Designers" loading=lazy></button><figcaption>Entrance stair. Photo: Idea Designers</figcaption></figure><figure style="flex:1.494"><button><img src="img/kazan/lobby.jpg" width="608" height="407" alt="Lobby. Photo: Idea Designers" loading=lazy></button><figcaption>Lobby. Photo: Idea Designers</figcaption></figure></div>
+<div class="row"><figure style="flex:3.767"><button><img src="img/kazan/elevation.jpg" width="1100" height="292" alt="Front elevation. Drawn at Idea Designers" loading=lazy></button><figcaption>Front elevation. Drawn at Idea Designers</figcaption></figure></div>
+<div class="row"><figure style="flex:1.505"><button><img src="img/kazan/restaurant.jpg" width="569" height="378" alt="Restaurant. Photo: Idea Designers" loading=lazy></button><figcaption>Restaurant. Photo: Idea Designers</figcaption></figure><figure style="flex:1.503"><button><img src="img/kazan/suite.jpg" width="568" height="378" alt="Guest suite. Photo: Idea Designers" loading=lazy></button><figcaption>Guest suite. Photo: Idea Designers</figcaption></figure></div>
+<div class="row"><figure style="flex:2.325"><button><img src="img/kazan/first.jpg" width="2202" height="947" alt="First floor. Drawn at Idea Designers" loading=lazy></button><figcaption>First floor. Drawn at Idea Designers</figcaption></figure><figure style="flex:2.362"><button><img src="img/kazan/second.jpg" width="2301" height="974" alt="Second floor. Drawn at Idea Designers" loading=lazy></button><figcaption>Second floor. Drawn at Idea Designers</figcaption></figure></div>
+<div class="row"><figure style="flex:1.498"><button><img src="img/kazan/pavilion.jpg" width="608" height="406" alt="Rooftop pavilion. Photo: Shivang Madaan" loading=lazy></button><figcaption>Rooftop pavilion. Photo: Shivang Madaan</figcaption></figure><figure style="flex:1.501"><button><img src="img/kazan/garden.jpg" width="608" height="405" alt="Garden. Photo: Idea Designers" loading=lazy></button><figcaption>Garden. Photo: Idea Designers</figcaption></figure></div>
+<div class="row"><figure style="flex:1.505"><button><img src="img/kazan/courtyard.jpg" width="605" height="402" alt="Courtyard. Photo: Idea Designers" loading=lazy></button><figcaption>Courtyard. Photo: Idea Designers</figcaption></figure><figure style="flex:2.161"><button><img src="img/kazan/thatch.jpg" width="888" height="411" alt="Preparing thatch, July 2024. Photo: Shivang Madaan" loading=lazy></button><figcaption>Preparing thatch, July 2024. Photo: Shivang Madaan</figcaption></figure></div>
+<p class="next"><a href="#reboot">Next: Reboot</a></p>
+</main>
+<main id="v-reboot" hidden>
+<h1>Reboot</h1>
+<div class="info"><div><p>This six-month thesis reuses a historic building as a drug rehab center. The heritage building stays at the center, with its arches and brickwork repaired. Living, learning and treatment each have a zone, linked by one garden path.</p></div><dl><div><dt>Role</dt><dd>Individual thesis</dd></div><div><dt>Type</dt><dd>B.Arch thesis, adaptive reuse</dd></div><div><dt>Location</dt><dd>Kapurthala, Punjab</dd></div><div><dt>Site</dt><dd>7.36 acres</dd></div><div><dt>Year</dt><dd>2024</dd></div></dl></div>
+<div class="row"><figure style="flex:1.759"><button><img src="img/reboot/lead.jpg" width="1590" height="904" alt="Left: the existing building, March 2024. Right: the proposal, front elevation" loading=lazy></button><figcaption>Left: the existing building, March 2024. Right: the proposal, front elevation</figcaption></figure></div>
+<div class="row"><figure style="flex:1.331"><button><img src="img/reboot/aerial.jpg" width="2800" height="2104" alt="A garden between the blocks" loading=lazy></button><figcaption>A garden between the blocks</figcaption></figure></div>
+<div class="row"><figure style="flex:5.344"><button><img src="img/reboot/sections.jpg" width="2800" height="524" alt="Sections through the heritage building and the new skill development block" loading=lazy></button><figcaption>Sections through the heritage building and the new skill development block</figcaption></figure></div>
+<div class="row"><figure style="flex:0.773"><button><img src="img/reboot/inside.jpg" width="992" height="1283" alt="Inside, with a new ceiling and floor" loading=lazy></button><figcaption>Inside, with a new ceiling and floor</figcaption></figure><figure style="flex:0.773"><button><img src="img/reboot/portico.jpg" width="992" height="1283" alt="The portico, cleared and paved" loading=lazy></button><figcaption>The portico, cleared and paved</figcaption></figure><figure style="flex:0.773"><button><img src="img/reboot/tower.jpg" width="992" height="1283" alt="The tower, rebuilt to full height" loading=lazy></button><figcaption>The tower, rebuilt to full height</figcaption></figure></div>
+<div class="row"><figure style="flex:1.916"><button><img src="img/reboot/site.jpg" width="1347" height="703" alt="Site plan" loading=lazy></button><figcaption>Site plan</figcaption></figure></div>
+<p class="next"><a href="#quiet-by-layers">Next: Quiet by Layers</a></p>
+</main>
+<main id="v-quiet-by-layers" hidden>
+<h1>Quiet by Layers</h1>
+<div class="info"><div><p>This thesis asks whether sound can order a building. A small day refuge for people living with dementia and their carers sits on a hospital campus between a freight rail line and a street with ball fields.</p><p>Buffer rooms face the rail, lively rooms take the street, and quiet rooms face a sheltered court.</p></div><dl><div><dt>Role</dt><dd>Individual thesis</dd></div><div><dt>Type</dt><dd>M.Arch thesis, Virginia Tech</dd></div><div><dt>Location</dt><dd>Roanoke, VA</dd></div><div><dt>Site</dt><dd>1.89 acres</dd></div><div><dt>Status</dt><dd>In progress, final review May 2027</dd></div></dl></div>
+<div class="row"><figure style="flex:0.963"><button><img src="img/quiet-by-layers/lead.jpg" width="2374" height="2464" alt="Site plan" loading=lazy></button><figcaption>Site plan</figcaption></figure><figure style="flex:0.474"><button><img src="img/quiet-by-layers/sound.jpg" width="700" height="1476" alt="Sound, estimated" loading=lazy></button><figcaption>Sound, estimated</figcaption></figure><figure style="flex:0.474"><button><img src="img/quiet-by-layers/sun.jpg" width="700" height="1476" alt="Sun and wind" loading=lazy></button><figcaption>Sun and wind</figcaption></figure></div>
+<div class="row"><figure style="flex:0.474"><button><img src="img/quiet-by-layers/zones.jpg" width="1015" height="2141" alt="Plan with zones" loading=lazy></button><figcaption>Plan with zones</figcaption></figure><figure style="flex:1.099"><button><img src="img/quiet-by-layers/context.jpg" width="1622" height="1476" alt="Context" loading=lazy></button><figcaption>Context</figcaption></figure><figure style="flex:1.734"><button><img src="img/quiet-by-layers/program.jpg" width="2053" height="1184" alt="The program, zoned by sound" loading=lazy></button><figcaption>The program, zoned by sound</figcaption></figure></div>
+<div class="row"><figure style="flex:5.578"><button><img src="img/quiet-by-layers/section.jpg" width="2800" height="502" alt="North–south section, schematic, heights ×2" loading=lazy></button><figcaption>North–south section, schematic, heights ×2</figcaption></figure></div>
+<p class="next"><a href="#jammu">Next: Jammu’s built heritage</a></p>
+</main>
+<main id="v-jammu" hidden>
+<h1>Jammu’s built heritage</h1>
+<div class="info"><div><p>A fourth-year studio measured heritage buildings in and around Jammu. I drew the Science College sheets. The Ranbir School and Shiva Temple sheets are by my teammates.</p></div><dl><div><dt>Role</dt><dd>Measured on site; drew 13 of the 39 sheets, all of the Science College</dd></div><div><dt>Team</dt><dd>Shivang Madaan, Rajvir Singh, Aaditya Chaudhary, Charankamalpreet Singh</dd></div><div><dt>Location</dt><dd>Jammu, J&amp;K</dd></div><div><dt>Year</dt><dd>2023</dd></div></dl></div>
+<div class="row"><figure style="flex:1.247"><button><img src="img/jammu/lead.jpg" width="1388" height="1113" alt="G.G.M. Science College, Jammu" loading=lazy></button><figcaption>G.G.M. Science College, Jammu</figcaption></figure><figure style="flex:0.751"><button><img src="img/jammu/arcade.jpg" width="479" height="638" alt="Science College, arcade" loading=lazy></button><figcaption>Science College, arcade</figcaption></figure></div>
+<div class="row"><figure style="flex:1.096"><button><img src="img/jammu/plan.jpg" width="2468" height="2251" alt="Science College, plan" loading=lazy></button><figcaption>Science College, plan</figcaption></figure><figure style="flex:1.801"><button><img src="img/jammu/details.jpg" width="1160" height="644" alt="Science College, plan details" loading=lazy></button><figcaption>Science College, plan details</figcaption></figure></div>
+<div class="row"><figure style="flex:3.467"><button><img src="img/jammu/elevation.jpg" width="2538" height="732" alt="Science College, front elevation" loading=lazy></button><figcaption>Science College, front elevation</figcaption></figure></div>
+<div class="row"><figure style="flex:3.431"><button><img src="img/jammu/vv.jpg" width="2553" height="744" alt="Science College, section VV′" loading=lazy></button><figcaption>Science College, section VV′</figcaption></figure></div>
+<div class="row"><figure style="flex:2.814"><button><img src="img/jammu/rr.jpg" width="1911" height="679" alt="Science College, section RR′" loading=lazy></button><figcaption>Science College, section RR′</figcaption></figure></div>
+<div class="row"><figure style="flex:3.190"><button><img src="img/jammu/walls.jpg" width="989" height="310" alt="Science College, wall details" loading=lazy></button><figcaption>Science College, wall details</figcaption></figure></div>
+<div class="row"><figure style="flex:2.879"><button><img src="img/jammu/ranbirL.jpg" width="1900" height="660" alt="Ranbir School, elevation L. Drawn by the team" loading=lazy></button><figcaption>Ranbir School, elevation L. Drawn by the team</figcaption></figure></div>
+<div class="row"><figure style="flex:3.711"><button><img src="img/jammu/ranbirJ.jpg" width="1900" height="512" alt="Ranbir School, elevation J. Drawn by the team" loading=lazy></button><figcaption>Ranbir School, elevation J. Drawn by the team</figcaption></figure></div>
+<div class="row"><figure style="flex:1.478"><button><img src="img/jammu/ranbirQ.jpg" width="1986" height="1344" alt="Ranbir School, detail at Q. Drawn by the team" loading=lazy></button><figcaption>Ranbir School, detail at Q. Drawn by the team</figcaption></figure><figure style="flex:1.424"><button><img src="img/jammu/door.jpg" width="1230" height="864" alt="Ranbir School, arched doors" loading=lazy></button><figcaption>Ranbir School, arched doors</figcaption></figure></div>
+<div class="row"><figure style="flex:1.417"><button><img src="img/jammu/south.jpg" width="1749" height="1234" alt="Shiva Temple, Uttar Behni, southern elevation. Drawn by the team" loading=lazy></button><figcaption>Shiva Temple, Uttar Behni, southern elevation. Drawn by the team</figcaption></figure><figure style="flex:1.169"><button><img src="img/jammu/aa.jpg" width="1113" height="952" alt="Shiva Temple, section AA′. Drawn by the team" loading=lazy></button><figcaption>Shiva Temple, section AA′. Drawn by the team</figcaption></figure><figure style="flex:1.199"><button><img src="img/jammu/templesite.jpg" width="1083" height="903" alt="Shiva Temple, site plan. Drawn by the team" loading=lazy></button><figcaption>Shiva Temple, site plan. Drawn by the team</figcaption></figure></div>
+<p class="next"><a href="#robotic">Next: Robotic column</a></p>
+</main>
+<main id="v-robotic" hidden>
+<h1>Robotic column</h1>
+<div class="info"><div><p>Our class designed and made a parametric PETG column, printed by an ABB robot arm.</p></div><dl><div><dt>Role</dt><dd>Design, with Group 3; fabrication documentation in photos and video</dd></div><div><dt>Team</dt><dd>ICDF class of 14, led by Ramtin Haghnazar</dd></div><div><dt>Location</dt><dd>Virginia Tech</dd></div><div><dt>Year</dt><dd>Fall 2025</dd></div></dl></div>
+<div class="row"><figure style="flex:0.750"><button><img src="img/robotic/lead.jpg" width="778" height="1038" alt="The robot arm at work. Photo: Shivang Madaan" loading=lazy></button><figcaption>The robot arm at work. Photo: Shivang Madaan</figcaption></figure><figure style="flex:1.415"><button><img src="img/robotic/designs.jpg" width="760" height="537" alt="Three designs by Group 3 and, right, the printed column" loading=lazy></button><figcaption>Three designs by Group 3 and, right, the printed column</figcaption></figure></div>
+<p class="next"><a href="#squash">Next: School squash courts</a></p>
+</main>
+<main id="v-squash" hidden>
+<h1>School squash courts</h1>
+<div class="info"><div><p>I designed the squash courts for a school during my 2022 internship. I drew the plans and sections in AutoCAD, modeled the courts in SketchUp and rendered them in Enscape.</p></div><dl><div><dt>Role</dt><dd>Design, plans, sections, 3D model and renders, as an intern</dd></div><div><dt>Team</dt><dd>Vishal Ahuja, principal architect; Rajesh Sharma, project architect</dd></div><div><dt>Office</dt><dd>Idea Designers</dd></div><div><dt>Location</dt><dd>Putlighar, Amritsar</dd></div><div><dt>Year</dt><dd>2022, since built</dd></div></dl></div>
+<div class="row"><figure style="flex:1.006"><button><img src="img/squash/lead.jpg" width="542" height="539" alt="Render. Idea Designers" loading=lazy></button><figcaption>Render. Idea Designers</figcaption></figure><figure style="flex:0.751"><button><img src="img/squash/site.jpg" width="405" height="539" alt="On site, December 2022" loading=lazy></button><figcaption>On site, December 2022</figcaption></figure></div>
+<div class="row"><figure style="flex:3.401"><button><img src="img/squash/section.jpg" width="2170" height="638" alt="Section DD′. Drawn at Idea Designers" loading=lazy></button><figcaption>Section DD′. Drawn at Idea Designers</figcaption></figure></div>
+<p class="next"><a href="#residence">Next: Construction drawings</a></p>
+</main>
+<main id="v-residence" hidden>
+<h1>Construction drawings</h1>
+<div class="info"><div><p>Working drawings for a private residence, and ceiling drawings for a drawing and dining room.</p></div><dl><div><dt>Role</dt><dd>All drawings shown</dd></div><div><dt>Office</dt><dd>Idea Designers</dd></div><div><dt>Year</dt><dd>2024</dd></div></dl></div>
+<div class="row"><figure style="flex:2.642"><button><img src="img/residence/lead.jpg" width="2103" height="796" alt="Private residence, front elevation. Drawn at Idea Designers" loading=lazy></button><figcaption>Private residence, front elevation. Drawn at Idea Designers</figcaption></figure></div>
+<div class="row"><figure style="flex:2.242"><button><img src="img/residence/section.jpg" width="2121" height="946" alt="Private residence, section. Drawn at Idea Designers" loading=lazy></button><figcaption>Private residence, section. Drawn at Idea Designers</figcaption></figure></div>
+<div class="row"><figure style="flex:1.914"><button><img src="img/residence/ceiling.jpg" width="2169" height="1133" alt="Reflected ceiling plan and section. Drawn at Idea Designers" loading=lazy></button><figcaption>Reflected ceiling plan and section. Drawn at Idea Designers</figcaption></figure></div>
+<div class="row"><figure style="flex:2.476"><button><img src="img/residence/details.jpg" width="2164" height="874" alt="Ceiling details. Drawn at Idea Designers" loading=lazy></button><figcaption>Ceiling details. Drawn at Idea Designers</figcaption></figure></div>
+<p class="next"><a href="#futurehaus">Next: FutureHAUS</a></p>
+</main>
 
-<div class="zb" id="zb" role="dialog" aria-label="Image, click to zoom"><img id="zimg" alt=""><p id="zcap"></p></div>
-<div class="lb" id="lb" role="dialog" aria-label="Photo"><figure style="margin:0"><img id="lbimg" alt=""><p id="lbcap"></p><p><a href="https://madaanshivang.darkroom.com/" style="color:#ddd">Buy a print</a></p></figure></div>
-<footer id="contact"><div class="wrap row">
-  <div><h2>Contact</h2><p class="note">Architectural designer, available from summer 2027.</p></div>
-  <div class="links">
-    <a href="mailto:madaanshivang@gmail.com">madaanshivang@gmail.com</a>
-    <a href="https://www.linkedin.com/in/madaanshivang">LinkedIn</a>
-    <a href="#photography">Photography</a>
-    <a href="https://madaanshivang.darkroom.com/">Prints</a>
-    <a href="portfolio.pdf">Portfolio PDF</a>
-  </div>
-</div></footer>
+<main id="v-photography" hidden>
+<h1>Photography</h1>
+<div class="row"><figure style="flex:1.408"><button><img src="img/photo/01.jpg" width="2800" height="1988" alt="Taj Mahal, Agra" loading=lazy></button><figcaption>Taj Mahal, Agra</figcaption></figure></div>
+<div class="row"><figure style="flex:0.800"><button><img src="img/photo/02.jpg" width="1588" height="1985" alt="Lotus Temple, Delhi" loading=lazy></button><figcaption>Lotus Temple, Delhi</figcaption></figure><figure style="flex:0.800"><button><img src="img/photo/03.jpg" width="740" height="925" alt="Taj Mahal, Agra" loading=lazy></button><figcaption>Taj Mahal, Agra</figcaption></figure><figure style="flex:0.800"><button><img src="img/photo/04.jpg" width="740" height="925" alt="Qutub complex, Delhi" loading=lazy></button><figcaption>Qutub complex, Delhi</figcaption></figure></div>
+<div class="row"><figure style="flex:0.800"><button><img src="img/photo/05.jpg" width="740" height="925" alt="Lotus Temple, Delhi" loading=lazy></button><figcaption>Lotus Temple, Delhi</figcaption></figure><figure style="flex:0.800"><button><img src="img/photo/06.jpg" width="740" height="925" alt="Keppel Bay, Singapore" loading=lazy></button><figcaption>Keppel Bay, Singapore</figcaption></figure><figure style="flex:0.666"><button><img src="img/photo/07.jpg" width="1333" height="2000" alt="Blacksburg, Virginia" loading=lazy></button><figcaption>Blacksburg, Virginia</figcaption></figure></div>
+<div class="row"><figure style="flex:1.500"><button><img src="img/photo/08.jpg" width="2000" height="1333" alt="Vaulted hall. On site, 2024. Idea Designers project" loading=lazy></button><figcaption>Vaulted hall. On site, 2024. Idea Designers project</figcaption></figure><figure style="flex:1.500"><button><img src="img/photo/09.jpg" width="2000" height="1333" alt="Himachal Pradesh" loading=lazy></button><figcaption>Himachal Pradesh</figcaption></figure></div>
+<div class="row"><figure style="flex:0.666"><button><img src="img/photo/10.jpg" width="1333" height="2000" alt="Blacksburg, Virginia" loading=lazy></button><figcaption>Blacksburg, Virginia</figcaption></figure><figure style="flex:0.666"><button><img src="img/photo/12.jpg" width="1333" height="2000" alt="Blacksburg, Virginia" loading=lazy></button><figcaption>Blacksburg, Virginia</figcaption></figure><figure style="flex:0.629"><button><img src="img/photo/14.jpg" width="1258" height="2000" alt="Blacksburg, Virginia" loading=lazy></button><figcaption>Blacksburg, Virginia</figcaption></figure></div>
+<div class="row"><figure style="flex:1.500"><button><img src="img/photo/11.jpg" width="2000" height="1333" alt="Thatch roof. On site, 2024. Idea Designers project" loading=lazy></button><figcaption>Thatch roof. On site, 2024. Idea Designers project</figcaption></figure><figure style="flex:1.500"><button><img src="img/photo/13.jpg" width="2000" height="1333" alt="Ceiling. On site, 2024. Idea Designers project" loading=lazy></button><figcaption>Ceiling. On site, 2024. Idea Designers project</figcaption></figure><figure style="flex:1.500"><button><img src="img/photo/15.jpg" width="2000" height="1333" alt="Stone seat and fountain. On site, 2024. Idea Designers project" loading=lazy></button><figcaption>Stone seat and fountain. On site, 2024. Idea Designers project</figcaption></figure></div>
+<div class="row"><figure style="flex:0.666"><button><img src="img/photo/16.jpg" width="1333" height="2000" alt="Blacksburg, Virginia" loading=lazy></button><figcaption>Blacksburg, Virginia</figcaption></figure><figure style="flex:0.666"><button><img src="img/photo/17.jpg" width="1333" height="2000" alt="Arched facade. On site, 2024. Idea Designers project" loading=lazy></button><figcaption>Arched facade. On site, 2024. Idea Designers project</figcaption></figure><figure style="flex:1.499"><button><img src="img/photo/18.jpg" width="2000" height="1334" alt="Thatch. On site, 2024. Idea Designers project" loading=lazy></button><figcaption>Thatch. On site, 2024. Idea Designers project</figcaption></figure></div>
+<p><a href="https://madaanshivang.darkroom.com/">Buy a print</a></p>
+</main>
 
+<main id="v-about" hidden>
+<h1>About</h1>
+<div class="info"><div>
+<p>I am an architectural designer from Jalandhar, India, and an M.Arch candidate at Virginia Tech, graduating in May 2027.</p>
+<p>In summer 2026 I was a student designer at Virginia Tech’s Community Design Assistance Center, working on projects in Critz, Dillwyn and Fredericksburg, Virginia. Before that I spent more than eighteen months at Idea Designers in Amritsar, where I was project architect on Kazan, a hotel and restaurant completed in 2025.</p>
+<p><a href="mailto:madaanshivang@gmail.com"><b>madaanshivang@gmail.com</b></a></p>
+</div><dl>
+<div><dt>Education</dt><dd>M.Arch, Virginia Tech, 2025–May 2027 (expected)<br>B.Arch, Guru Nanak Dev University, 2019–2024</dd></div>
+<div><dt>Practice</dt><dd>Student Designer, CDAC, Virginia Tech, May–Aug 2026<br>Architect, Idea Designers, Dec 2023–Jul 2025<br>Architecture Intern, Idea Designers, Jul 2022–Jan 2023</dd></div>
+<div><dt>Software</dt><dd>Revit, AutoCAD, Rhino, Grasshopper, Fusion 360, SketchUp, Enscape, InDesign, Photoshop, Lightroom</dd></div>
+</dl></div>
+</main>
+
+<footer><a href="mailto:madaanshivang@gmail.com">Email</a><a href="https://www.linkedin.com/in/madaanshivang">LinkedIn</a><a href="portfolio.pdf">Portfolio PDF</a></footer>
+
+<dialog id="big"><img alt=""><div><span></span><button>Close</button></div></dialog>
 <script>
-{
-/* ---- EDIT HERE: one entry per project. Put images in images/<id>/ and set src. Leave src empty to show a placeholder. ---- */
-const P=[
- {id:"futurehaus",n:"01",t:"FutureHAUS: a full-scale bathroom mockup",tags:["Design-build", "Virginia Tech", "Fall 2026"],year:"Fall 2026",place:"Blacksburg, VA · Charlotte, NC",type:"Housing Innovation Challenge, design-build",role:"Mockup fabrication, digital fabrication (with Mehrdad Karami), the vanity and the systems diagrams",team:"FutureHAUS studio, B. Vance Studio, Virginia Tech",lede:"Virginia Tech’s FutureHAUS team is one of ten finalists building a house for the Housing Innovation Challenge.",body:["In Fall 2026 the studio designed a Charlotte duplex and built a full-scale bathroom mockup at Virginia Tech’s Research and Demonstration Facility (RDF). The mockup was built and reviewed on Dec 10.", "I modeled the vanity in Revit and worked through the Fusion 360 cutting layout with Mehrdad Karami. I learned to size joints to the measured plywood, not its label, and to add dogbones because a round CNC bit can’t cut a square inside corner. Building the mockup also taught me how structural insulated panels (SIPs) work: skins and foam core act together, panels arrive pre-cut, and misalignment shows at every joint."],cover:"work/futurehaus/cover.jpg",lead:"work/futurehaus/lead.jpg",imgs:[{"s": "work/futurehaus/02.jpg", "r": "775/726", "c": "Mockup model with the wet wall and services exposed", "d": 1, "f": 0}, {"s": "work/futurehaus/05.jpg", "r": "1487/1182", "c": "The vanity, exploded view", "d": 1, "f": 1}, {"s": "work/futurehaus/10.jpg", "r": "453/429", "c": "Detail: finger joint at the drawer corner", "d": 1, "f": 0}, {"s": "work/futurehaus/06.jpg", "r": "988/493", "c": "Vanity parts nested on 4′×8′ sheets", "d": 1, "f": 0}, {"s": "work/futurehaus/07.jpg", "r": "805/453", "c": "Cutting the vanity parts on the CNC router", "d": 0, "f": 0}, {"s": "work/futurehaus/08.jpg", "r": "340/453", "c": "Parts and a drawer box, assembled", "d": 0, "f": 0}, {"s": "work/futurehaus/09.jpg", "r": "340/453", "c": "Assembly of the vanity carcass", "d": 0, "f": 0}, {"s": "work/futurehaus/03.jpg", "r": "623/631", "c": "Building the mockup, Fall 2026", "d": 0, "f": 0}, {"s": "work/futurehaus/04.jpg", "r": "623/630", "c": "Building the mockup, Fall 2026", "d": 0, "f": 0}, {"s": "work/futurehaus/11.jpg", "r": "970/1257", "c": "Section through the living room, and the first floor plan with wall types", "d": 1, "f": 1}, {"s": "work/futurehaus/12.jpg", "r": "1277/799", "c": "Systems diagram: every service meets at one wet wall", "d": 1, "f": 1}, {"s": "work/futurehaus/13.jpg", "r": "1500/584", "c": "The Charlotte duplex, exterior (studio rendering)", "d": 0, "f": 0}, {"s": "work/futurehaus/14.jpg", "r": "512/406", "c": "The Charlotte duplex, kitchen (studio rendering)", "d": 0, "f": 0}, {"s": "work/futurehaus/15.jpg", "r": "1024/761", "c": "The Charlotte duplex, living room (studio rendering)", "d": 0, "f": 0}, {"s": "work/futurehaus/01.jpg", "r": "929/657", "c": "Final review at the RDF, Blacksburg, Dec 9", "d": 0, "f": 0}]},
- {id:"kazan",n:"02",t:"Kazan",tags:["Hospitality", "Amritsar", "Completed 2025"],year:"Completed 2025",place:"Amritsar, Punjab",type:"Hotel and restaurant, 25,600 sq ft (2,378 m²) site",role:"Project architect: 2D drawings, 3D modelling, renders and site visits",team:"Vishal Ahuja, principal architect; Gursimrandeep, project architect; Shivang Madaan, project architect",lede:"A hotel and restaurant that pairs classical architecture with modern amenities.",body:["I planned and drew the 2D set in AutoCAD, modeled the exterior in Revit, and made the renders in Enscape, with regular site visits.", "Natural thatch roofs and bamboo structures sit above stone facades, ornate balustrades and arched openings. The ground-floor suites have landscaped courtyards and private pools. Interiors use custom coffered ceilings, stone, wood and bespoke furniture, and the hotel has a rooftop restaurant with panoramic views. Photos and drawings: Idea Designers, unless noted."],cover:"work/kazan/cover.jpg",lead:"work/kazan/lead.jpg",imgs:[{"s": "work/kazan/05.jpg", "r": "1182/891", "c": "Entrance stair, from the street. Photo: Idea Designers.", "d": 0, "f": 1}, {"s": "work/kazan/08.jpg", "r": "608/406", "c": "Rooftop pavilion, December 2024. Photo: Shivang Madaan.", "d": 0, "f": 0}, {"s": "work/kazan/09.jpg", "r": "608/407", "c": "Double-height lobby. Photo: Idea Designers.", "d": 0, "f": 0}, {"s": "work/kazan/10.jpg", "r": "608/405", "c": "Garden between hotel and restaurant. Photo: Idea Designers.", "d": 0, "f": 0}, {"s": "work/kazan/01.jpg", "r": "1800/694", "c": "Ground floor plan. Drawing: Idea Designers.", "d": 1, "f": 1}, {"s": "work/kazan/02.jpg", "r": "1100/292", "c": "Front elevation, hotel and restaurant. Drawing: Idea Designers.", "d": 1, "f": 1}, {"s": "work/kazan/03.jpg", "r": "1800/776", "c": "First floor plan. Drawing: Idea Designers.", "d": 1, "f": 0}, {"s": "work/kazan/04.jpg", "r": "1800/760", "c": "Second floor plan. Drawing: Idea Designers.", "d": 1, "f": 0}, {"s": "work/kazan/06.jpg", "r": "569/378", "c": "Restaurant interior. Photo: Idea Designers.", "d": 0, "f": 0}, {"s": "work/kazan/07.jpg", "r": "568/378", "c": "Guest suite. Photo: Idea Designers.", "d": 0, "f": 0}, {"s": "work/kazan/11.jpg", "r": "605/402", "c": "Courtyard from above. Photo: Idea Designers.", "d": 0, "f": 0}, {"s": "work/kazan/12.jpg", "r": "888/411", "c": "Preparing thatch for the rooftop, July 2024. Photo: Shivang Madaan.", "d": 0, "f": 0}]},
- {id:"reboot",n:"03",t:"Reboot: a drug rehab center",tags:["B.Arch thesis", "GNDU", "2024"],year:"2024",place:"Kapurthala, Punjab",type:"B.Arch thesis, adaptive reuse, 7.36 acres (29,780 m²)",role:"Individual thesis; full drawing set and a physical model",team:"Solo",lede:"A six-month thesis that reuses a historic building in Kapurthala as a drug rehab center.",body:["The design draws on insights from healthcare professionals, including Dr. Sandeep Bhola, and on a course in drug abuse theory.", "The heritage building stays at the center, with its arches and brickwork repaired. Living, learning and treatment each have a zone, linked by one garden path, and white roofs, shade trees and open courtyards cut heat and let air through."],cover:"work/reboot/cover.jpg",lead:"work/reboot/lead.jpg",imgs:[{"s": "work/reboot/lead.jpg", "r": "1590/904", "c": "Left: the existing building, March 2024. Right: the proposal, front elevation. Numbers mark the roof, towers, floors and arches.", "d": 0, "f": 1}, {"s": "work/reboot/02.jpg", "r": "1800/1240", "c": "A garden between the blocks: restore, separate, keep cool", "d": 1, "f": 1}, {"s": "work/reboot/01.jpg", "r": "1347/703", "c": "Site plan", "d": 1, "f": 0}, {"s": "work/reboot/03.jpg", "r": "1800/332", "c": "Sections: the heritage building and the new skill development block", "d": 1, "f": 1}, {"s": "work/reboot/04.jpg", "r": "719/925", "c": "Inside, with a new ceiling and floor", "d": 0, "f": 0}, {"s": "work/reboot/05.jpg", "r": "719/925", "c": "The portico, cleaned and paved", "d": 0, "f": 0}, {"s": "work/reboot/06.jpg", "r": "719/925", "c": "The tower, rebuilt to full height", "d": 0, "f": 0}]},
- {id:"quiet-by-layers",n:"04",t:"Quiet by Layers",tags:["M.Arch thesis", "Virginia Tech", "In progress"],year:"2026–27, in progress",place:"Roanoke, VA",type:"M.Arch thesis, 1.89 acre (82,257 sq ft) site",role:"Individual thesis; final review May 2027",team:"Solo",lede:"A dementia refuge on a loud site, where sound steps down at every threshold.",body:["This thesis asks whether sound can order a building. A small day refuge for people living with dementia and their carers sits on a hospital campus between a freight rail line and a street with ball fields.", "Rooms are arranged by the noise they make and the quiet they need: buffer rooms face the rail, lively rooms take the street, quiet rooms face a sheltered court, and sound steps down at every threshold from the kitchen table to the retreat."],cover:"work/quiet-by-layers/cover.jpg",lead:"work/quiet-by-layers/lead.jpg",imgs:[{"s": "work/quiet-by-layers/01.jpg", "r": "1169/1063", "c": "The site and its surroundings", "d": 0, "f": 0}, {"s": "work/quiet-by-layers/02.jpg", "r": "508/1063", "c": "Sound estimated on the site", "d": 0, "f": 0}, {"s": "work/quiet-by-layers/03.jpg", "r": "508/1063", "c": "Site analysis: wind, sun and the main entry", "d": 1, "f": 0}, {"s": "work/quiet-by-layers/04.jpg", "r": "960/2010", "c": "Plan with acres: parking, garden, arrival", "d": 1, "f": 0}, {"s": "work/quiet-by-layers/05.jpg", "r": "1020/659", "c": "Zoning the program by sound", "d": 1, "f": 0}, {"s": "work/quiet-by-layers/06.jpg", "r": "1772/274", "c": "North–south section, schematic", "d": 1, "f": 1}]},
- {id:"jammu",n:"05",t:"Jammu’s built heritage",tags:["Measured drawings", "GNDU", "2023"],year:"2023",place:"Jammu, J&K",type:"Measured survey of historic buildings, fourth-year studio",role:"Measured and drew on site as one of a team of four; I drew 13 of the 39 sheets, all of the Science College",team:"Shivang Madaan, Rajvir Singh, Aaditya Chaudhary, Charankamalpreet Singh",lede:"A fourth-year studio measured historic buildings in and around Jammu and drew them as A3 sheets.",body:["The team’s survey runs to 39 measured A3 sheets. The buildings shown here are the G.G.M. Science College and Ranbir School in Jammu, and the Shiva Temple at Uttar Behni. I drew all 13 Science College sheets, shown first as plans, elevations, sections and details. The Ranbir School and Shiva Temple drawings that follow are from the same survey, drawn by my teammates; I did not draw those sheets."],cover:"work/jammu/cover.jpg",lead:"work/jammu/lead.jpg",imgs:[{"s": "work/jammu/02.jpg", "r": "1318/1229", "c": "Science College (drawn by me): sectional plan at level +1850", "d": 1, "f": 1}, {"s": "work/jammu/03.jpg", "r": "1160/644", "c": "Science College (drawn by me): plan details", "d": 1, "f": 0}, {"s": "work/jammu/04.jpg", "r": "1621/1215", "c": "Science College (drawn by me): front elevation and sections", "d": 1, "f": 1}, {"s": "work/jammu/13.jpg", "r": "1195/516", "c": "Science College (drawn by me): section RR′", "d": 1, "f": 1}, {"s": "work/jammu/05.jpg", "r": "989/310", "c": "Science College (drawn by me): wall details", "d": 1, "f": 0}, {"s": "work/jammu/01.jpg", "r": "479/638", "c": "The arcade, Science College", "d": 0, "f": 0},{"s": "work/jammu/06.jpg", "r": "1900/660", "c": "Ranbir School, academic block: elevation L. Drawing: studio team survey, 2023.", "d": 1, "f": 1},{"s": "work/jammu/07.jpg", "r": "1900/512", "c": "Ranbir School, academic block: elevation J. Drawing: studio team survey, 2023.", "d": 1, "f": 1},{"s": "work/jammu/08.jpg", "r": "1986/1344", "c": "Ranbir School: detail at Q, 1:10. Drawing: studio team survey, 2023.", "d": 1, "f": 0},{"s": "work/jammu/09.jpg", "r": "1230/864", "c": "Ranbir School: the arched doors in the field. Photo: studio team, 2023.", "d": 1, "f": 0},{"s": "work/jammu/10.jpg", "r": "1749/1234", "c": "Shiva Temple, Uttar Behni: southern elevation. Drawing: studio team survey, 2023.", "d": 1, "f": 1},{"s": "work/jammu/11.jpg", "r": "1113/952", "c": "Shiva Temple: section AA′. Drawing: studio team survey, 2023.", "d": 1, "f": 0},{"s": "work/jammu/12.jpg", "r": "1083/903", "c": "Shiva Temple: site plan. Drawing: studio team survey, 2023.", "d": 1, "f": 0}]},
- {id:"robotic",n:"06",t:"Robotic column",tags:["Computation", "Virginia Tech", "Fall 2025"],year:"Fall 2025",place:"Blacksburg, VA",type:"ICDF class project, parametric PETG column",role:"Design, with Group 3; fabrication documentation, in photos and video",team:"Class of 14, led by Ramtin Haghnazar",lede:"A parametric PETG column printed by an ABB robot arm.",body:["Our ICDF class of 14 designed and made a parametric PETG column, printed by an ABB robot arm. Group 3 designed one of the four columns, and I documented the fabrication, including photography and videography while it was being printed."],cover:"work/robotic/cover.jpg",lead:"work/robotic/lead.jpg",imgs:[{"s": "work/robotic/01.jpg", "r": "755/535", "c": "Three designs by Group 3, and the printed column", "d": 1, "f": 1}]},
- {id:"squash",n:"07",t:"School squash courts",tags:["Practice", "Idea Designers", "2022"],year:"2022, since built",place:"Pullighat, Amritsar",type:"Squash courts, The Senior Study II",role:"Design, plans, sections, 3D model and renders (internship)",team:"Vishal Ahuja, principal architect; Rajesh Sharma, project architect; Shivang Madaan, intern",lede:"Courts for a school in Amritsar, designed during my 2022 internship.",body:["I drew the plans and sections in AutoCAD, modeled the courts in SketchUp and rendered them in Enscape."],cover:"work/squash/cover.jpg",lead:"work/squash/lead.jpg",imgs:[{"s": "work/squash/01.jpg", "r": "405/539", "c": "On site, December 2022. Idea Designers.", "d": 0, "f": 0}, {"s": "work/squash/02.jpg", "r": "1144/409", "c": "Section D-D. Drawing: Idea Designers, 2022.", "d": 1, "f": 1}]},
- {id:"residence",n:"08",t:"Construction drawings",tags:["Practice", "Idea Designers", "2024"],year:"2024",place:"Amritsar, Punjab",type:"Private residence, drawing set",role:"All the drawings shown, done at Idea Designers",team:"Idea Designers, Amritsar",lede:"Working drawings for a private residence and its interiors, drawn at Idea Designers.",body:["Front elevation and section of a private residence, and ceiling drawings for a drawing and dining room. I drew everything shown here."],cover:"work/residence/cover.jpg",lead:"work/residence/lead.jpg",imgs:[{"s": "work/residence/01.jpg", "r": "1182/1288", "c": "Private residence: front elevation and section. Drawing: Idea Designers, 2024.", "d": 1, "f": 0}, {"s": "work/residence/02.jpg", "r": "1130/582", "c": "Ceiling details. Drawing: Idea Designers, 2024.", "d": 1, "f": 0}]}
-];
-/* ---- PHOTOGRAPHY: files in photos/. r = width/height of the photo (or "p", "l", "s"). ---- */
-const PH=[
- {s:"work/photo/01.jpg",r:"3819/2711",c:"Taj Mahal, Agra, 2025"},
- {s:"work/photo/02.jpg",r:"1588/1985",c:"Lotus Temple, Delhi, 2025"},
- {s:"work/photo/03.jpg",r:"740/925",c:"Taj Mahal, Agra, 2025"},
- {s:"work/photo/04.jpg",r:"740/925",c:"Qutub complex, Delhi, 2025"},
- {s:"work/photo/05.jpg",r:"740/925",c:"Lotus Temple, Delhi, 2025"},
- {s:"work/photo/06.jpg",r:"740/925",c:"Keppel Bay, Singapore"},
- {s:"photos/gallery-01.jpg",r:"1333/2000",c:"Virginia Tech campus, Blacksburg, Virginia"},
- {s:"photos/gallery-02.jpg",r:"2000/1333",c:"Vaulted hall, Site under construction, Idea Designers project, 2024"},
- {s:"photos/gallery-03.jpg",r:"2000/1333",c:"Timber-frame building, Himachal Pradesh"},
- {s:"photos/gallery-04.jpg",r:"1333/2000",c:"Church tower, Blacksburg, Virginia"},
- {s:"photos/gallery-05.jpg",r:"2000/1333",c:"Thatch roof going up, Site under construction, Idea Designers project, 2024"},
- {s:"photos/gallery-06.jpg",r:"1333/2000",c:"Porch colonnade, Blacksburg, Virginia"},
- {s:"photos/gallery-07.jpg",r:"2000/1333",c:"Ceiling detail, Site under construction, Idea Designers project, 2024"},
- {s:"photos/gallery-08.jpg",r:"1258/2000",c:"Brick and shadow, Blacksburg, Virginia"},
- {s:"photos/gallery-09.jpg",r:"2000/1333",c:"Stone seat and fountain, Site under construction, Idea Designers project, 2024"},
- {s:"photos/gallery-10.jpg",r:"1333/2000",c:"Stone church, Blacksburg, Virginia"},
- {s:"photos/gallery-11.jpg",r:"1333/2000",c:"Arched facade, Site under construction, Idea Designers project, 2024"},
- {s:"photos/gallery-12.jpg",r:"2000/1334",c:"Thatch, Site under construction, Idea Designers project, 2024"}
-];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const ph=(src,label,r,d)=>src?`<div class="ph${d?' dr':''}"${r?` style="aspect-ratio:${r}"`:''}><img src="${esc(src)}" alt="${esc(label)}" loading="lazy"></div>`:`<div class="ph empty"><span>${esc(label)}</span></div>`;
-document.getElementById('cards').innerHTML=P.map(p=>`<a class="card" href="#${p.id}"><span class="n">${p.n}</span>${ph(p.cover,"Cover image")}<h3>${esc(p.t)}</h3><ul>${p.tags.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></a>`).join('');
-document.getElementById('toc').innerHTML=P.map(p=>`<span><b>${p.n}</b>${esc(p.t.split(':')[0])}</span>`).join('');
-const show=()=>{
-  const id=location.hash.slice(1),i=P.findIndex(p=>p.id===id);
-  if(i<0){document.body.classList.remove('proj');return}
-  const p=P[i],prev=P[(i+P.length-1)%P.length],next=P[(i+1)%P.length];
-  document.getElementById('pview').innerHTML=`
-   <div class="phead"><div class="big">${p.n}</div><div><h1>${esc(p.t)}</h1><p>${esc(p.year)} · ${esc(p.place)}</p></div></div>
-   ${ph(p.lead||p.cover,"Lead image")}
-   <div class="pbody">
-     <dl class="meta"><div><dt>Type</dt><dd>${esc(p.type)}</dd></div><div><dt>My role</dt><dd>${esc(p.role)}</dd></div><div><dt>Team</dt><dd>${esc(p.team)}</dd></div></dl>
-     <div><p class="lede">${esc(p.lede)}</p>${p.body.map(b=>`<p>${esc(b)}</p>`).join('')}</div>
-   </div>
-   <div class="gal">${p.imgs.map(m=>`<figure class="${m.f?'full':''}">${ph(m.s,m.c,m.r,m.d)}<figcaption>${esc(m.c)}</figcaption></figure>`).join('')}</div>
-   <div class="pager"><a href="#${prev.id}"><small>Previous</small>${esc(prev.t)}</a><a href="#${next.id}" style="text-align:right"><small>Next</small>${esc(next.t)}</a></div>`;
-  document.body.classList.add('proj');window.scrollTo(0,0);
-};
-const AR={p:"4/5",l:"3/2",s:"1/1"};
-document.getElementById('pgrid').innerHTML=PH.map((x,i)=>`<figure><button data-i="${i}" aria-label="Open ${esc(x.c)}"><div class="ph${x.s?'':' empty'}" style="aspect-ratio:${AR[x.r]||x.r}">${x.s?`<img src="${esc(x.s)}" alt="${esc(x.c)}" loading="lazy">`:`<span>Photo</span>`}</div></button><figcaption>${esc(x.c)}</figcaption></figure>`).join('');
-const lb=document.getElementById('lb');
-document.getElementById('pgrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=PH[b.dataset.i];if(!x.s)return;document.getElementById('lbimg').src=x.s;document.getElementById('lbimg').alt=x.c;document.getElementById('lbcap').textContent=x.c;lb.classList.add('on')});
-lb.addEventListener('click',e=>{if(!e.target.closest('a'))lb.classList.remove('on')});
-addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
-const zb=document.getElementById('zb'),zi=document.getElementById('zimg');
-document.getElementById('pview').addEventListener('click',e=>{const i=e.target.closest('.gal img,#pview>.ph img');if(!i)return;zi.src=i.src;zi.alt=i.alt;document.getElementById('zcap').textContent=i.alt;zb.classList.remove('z');zb.scrollTo(0,0);zb.classList.add('on')});
-zb.addEventListener('click',e=>{if(e.target===zi&&!zb.classList.contains('z')){zb.classList.add('z')}else{zb.classList.remove('z','on')}});
-addEventListener('keydown',e=>{if(e.key==='Escape')zb.classList.remove('z','on')});
+const views=[...document.querySelectorAll('main')],big=document.getElementById('big'),bi=big.querySelector('img');
+function show(){
+  const v=document.getElementById('v-'+location.hash.slice(1))||document.getElementById('v-home');
+  views.forEach(m=>m.hidden=m!==v);
+  const h=v.id==='v-home'?'':v.querySelector('h1').textContent+' – ';
+  document.title=h+'Shivang Madaan';if(big.open)big.close();scrollTo(0,0);
+}
 addEventListener('hashchange',show);show();
-}
-</script>
-<script src="three.min.js"></script>
-<script>
-{
-const sec=document.getElementById('process'),cv=document.getElementById('gl'),bar=document.getElementById('bar'),lis=[...document.querySelectorAll('#steps li')];
-let ok=false,R,S,C,G=[],cur=0,tgt=0,drag=0,visible=false,lastW=0,lastH=0;
-const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},lerp=(a,b,t)=>a+(b-a)*t;
-try{
- if(!window.THREE)throw 0;
- R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
- S=new THREE.Scene();C=new THREE.PerspectiveCamera(26,1,.1,100);
- const pr=document.createElement('i');document.body.appendChild(pr);const col=v=>{pr.style.color='var('+v+')';return getComputedStyle(pr).color},ink=col('--ink'),acc=col('--acc');pr.remove();
- S.add(new THREE.AmbientLight(0xffffff,.5));
- const sun=new THREE.DirectionalLight(0xfff1de,.55);sun.position.set(6,10,7);S.add(sun);
- const stone=0xc9c2b4,glass=0x2c2b29;
- const root=new THREE.Group();S.add(root);
- // layers: size, centre, explode distance
- const L=[{w:6.4,h:.3,d:4.4,x:0,y:.15,e:0},{w:5.2,h:1.7,d:3.4,x:0,y:1.15,e:1.1},{w:5.2,h:1.4,d:3.4,x:1.1,y:2.7,e:2.4},{w:6.6,h:.16,d:4.6,x:.6,y:3.48,e:3.7}];
- L.forEach((l,i)=>{
-  const g=new THREE.Group(),geo=new THREE.BoxGeometry(l.w,l.h,l.d);
-  const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:i==3?0x4a4743:stone,roughness:.9,transparent:true,opacity:0,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}));
-  const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:ink,transparent:true,opacity:.75}));
-  g.add(m,e);
-  if(i==1||i==2){ // glazing on the front face and side
-   const gl=new THREE.Mesh(new THREE.BoxGeometry(l.w*.62,l.h*.62,.06),new THREE.MeshStandardMaterial({color:glass,roughness:.2,transparent:true,opacity:0}));
-   gl.position.set(-l.w*.08,.0,l.d/2+.02);g.add(gl);
-   const gl2=gl.clone();gl2.material=gl.material.clone();gl2.geometry=new THREE.BoxGeometry(.06,l.h*.62,l.d*.55);gl2.position.set(l.w/2+.02,0,0);g.add(gl2);
-   m.userData.glass=[gl,gl2];
-  }
-  if(i==1){const door=new THREE.Mesh(new THREE.BoxGeometry(.7,1.2,.08),new THREE.MeshStandardMaterial({color:acc,roughness:.6,transparent:true,opacity:0}));door.position.set(l.w*.32,-.2,l.d/2+.03);g.add(door);m.userData.door=door}
-  g.position.set(l.x,l.y,0);g.userData={y:l.y,e:l.e};root.add(g);G.push({g,m,e});
- });
- root.position.set(-.5,0,0);
- ok=true;
-}catch(err){document.getElementById('process').classList.add('no-gl')}
-function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!ok||(w===lastW&&h===lastH))return;lastW=w;lastH=h;R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
-function progress(){if(window.__forceP!=null)return window.__forceP;const r=sec.getBoundingClientRect(),t=sec.offsetHeight-innerHeight;return cl(-r.top/Math.max(1,t))}
-function draw(p){
- const fill=ss(.18,.4,p),ex=ss(.45,.72,p),turn=p;
- G.forEach(({g,m,e})=>{
-  g.position.y=g.userData.y+g.userData.e*ex*1.0;
-  m.material.opacity=fill;m.material.depthWrite=fill>.98;m.visible=fill>.01;
-  (m.userData.glass||[]).forEach(x=>{x.material.opacity=fill;x.visible=fill>.01});
-  if(m.userData.door){m.userData.door.material.opacity=fill;m.userData.door.visible=fill>.01}
-  e.material.opacity=.7+.3*ss(0,.15,p);
- });
- const az=lerp(-.62,.95,turn)+drag,el=lerp(.42,.34,ex),dist=lerp(19,25,ex),ty=lerp(2.0,3.8,ex);
- C.position.set(Math.sin(az)*Math.cos(el)*dist,ty+Math.sin(el)*dist,Math.cos(az)*Math.cos(el)*dist);
- C.lookAt(0,ty,0);R.render(S,C);
-}
-function step(p){const i=p<.24?0:p<.5?1:p<.78?2:3;lis.forEach((l,k)=>l.classList.toggle('on',k===i));bar.style.width=(p*100)+'%'}
-function tick(){if(visible||window.__forceP!=null){tgt=progress();cur+=(tgt-cur)*(matchMedia('(prefers-reduced-motion:reduce)').matches?1:.14);if(Math.abs(tgt-cur)<.0005)cur=tgt;step(cur);if(ok){size();draw(cur)}}requestAnimationFrame(tick)}
-new IntersectionObserver(es=>{visible=es[0].isIntersecting},{rootMargin:'200px'}).observe(sec);
-// drag to orbit
-let dx=null;cv.addEventListener('pointerdown',e=>{dx=e.clientX;cv.setPointerCapture(e.pointerId)});
-cv.addEventListener('pointermove',e=>{if(dx!=null){drag+=(e.clientX-dx)*.008;dx=e.clientX}});
-['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>dx=null));
-step(0);requestAnimationFrame(tick);
-}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('figure button');if(!b)return;
+  const i=b.querySelector('img');bi.src=i.src;bi.alt=i.alt;big.querySelector('span').textContent=i.alt;big.classList.remove('z');big.showModal();
+});
+bi.onclick=()=>big.classList.toggle('z');
+big.querySelector('button').onclick=()=>big.close();
 </script>
 </body>
 </html>
