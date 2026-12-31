@@ -499,5 +499,6 @@ let tx=0,ty=0;const pic=$('.pic');
 pic.addEventListener('touchstart',e=>{tx=e.touches.length===1?e.touches[0].clientX:NaN;ty=e.touches[0].clientY},{passive:true});
 pic.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(!big.classList.contains('z')&&Math.abs(d)>50&&Math.abs(d)>Math.abs(e.changedTouches[0].clientY-ty))go(at+(d<0?1:-1))});
 </script>
+<script src="links/stats.js"></script>
 </body>
 </html>
