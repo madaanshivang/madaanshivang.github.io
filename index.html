@@ -55,6 +55,7 @@ figcaption{font-size:13px;margin-top:8px}
 @media(min-width:701px){body{zoom:.8}#big{zoom:1.25}main figcaption,main .heroimg small{font-size:15px}main .facts dt{font-size:15px}}
 @media(max-width:700px){.hero{padding:24px 0 40px;display:block}.heroimg{display:none}.hero h1{font-size:42px}body{padding:0 18px}header,footer{gap:4px 18px;padding:20px 0}header a:first-child{width:100%}h1{margin-top:24px}.grid,.info{grid-template-columns:1fr}.grid{gap:32px}.row{flex-direction:column;max-width:none!important;gap:24px;margin-bottom:24px}.row figure{flex:none!important;width:100%}.thumbs{gap:8px;grid-template-columns:repeat(3,1fr)}.facts,.side{grid-template-columns:1fr}.side{gap:20px}.view{grid-template-columns:1fr}.view>button{display:none}.bar{padding:0 18px;gap:18px}#cap{padding:12px 18px 20px}.all{padding:0 18px 32px}.all div{grid-template-columns:repeat(3,1fr);gap:8px}}
 @media(max-width:700px){h1{font-size:26px}.hero h1{font-size:34px}h2{font-size:18px}section{margin-top:44px}.next{margin-top:36px}footer{margin-top:48px}.grid{margin-top:32px}}
+img,video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 </style>
 </head>
 <body>
@@ -431,6 +432,8 @@ addEventListener('hashchange',show);show();
 // videos play while on screen; a click pauses them
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,io=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>on?(!calm&&!v.dataset.off&&v.play().catch(()=>{})):v.pause()),{threshold:.35});
 document.querySelectorAll('video').forEach(v=>{io.observe(v);v.parentNode.onclick=()=>{if(v.paused){delete v.dataset.off;v.play()}else{v.dataset.off=1;v.pause()}}});
+// no right-click, drag or long-press save on images and videos; text and links keep theirs
+for(const t of ['contextmenu','dragstart'])document.addEventListener(t,e=>{if(e.target.closest?.('img,video,button[data-big],button[data-ref],.vid,.pic'))e.preventDefault()});
 let L=[],at=0;
 function load(v){
   L=[...v.querySelectorAll('[data-big]')].map(b=>({f:b.dataset.big,c:b.querySelector('img').alt}));
