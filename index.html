@@ -11,7 +11,7 @@
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0 auto;max-width:1400px;padding:0 32px;background:#fff;color:#1a1a1a;font:16px/1.55 "Hanken Grotesk",Helvetica,Arial,sans-serif}
+html{overflow-x:clip}body{margin:0 auto;max-width:1400px;padding:0 32px;background:#fff;color:#1a1a1a;font:16px/1.55 "Hanken Grotesk",Helvetica,Arial,sans-serif}
 a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
 :focus-visible{outline:2px solid #1a1a1a;outline-offset:3px}
 img{display:block;width:100%;height:auto}
@@ -21,7 +21,10 @@ footer{margin-top:72px;color:#666}
 h1{font-size:32px;line-height:1.2;font-weight:600;letter-spacing:-.01em;margin:40px 0 20px;text-wrap:balance}
 h2{font-size:20px;line-height:1.3;font-weight:600;margin:0 0 8px}section{margin-top:64px}section .row:first-of-type{margin-top:20px}
 p{margin:0 0 12px;max-width:62ch}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:44px 24px;margin-top:40px}
+.home header,.hero{background:#f5f2ec;box-shadow:0 0 0 100vmax #f5f2ec;clip-path:inset(0 -100vmax)}
+.hero{padding:56px 0 64px}.hero h1{font-size:56px;line-height:1.05;letter-spacing:-.025em;margin:0 0 24px}.hero h1 span{color:#b5442c}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.btns a{border:1px solid #1a1a1a;border-radius:99px;padding:10px 22px;font-weight:600}.btns a:first-child{background:#1a1a1a;color:#fff}
+.grid{scroll-margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:44px 24px;margin-top:40px}
 .grid img{aspect-ratio:4/3;object-fit:cover;margin-bottom:12px}
 .grid b{display:block;font-weight:600}.grid span,figcaption,dt{color:#666}
 .info{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:36px}
@@ -36,25 +39,27 @@ figcaption{font-size:13px;margin-top:8px}
 #big.z img{width:auto;max-width:none;height:auto;min-width:160vw;cursor:zoom-out}
 #big div{position:sticky;left:0;bottom:0;width:100vw;height:48px;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 24px;background:#fff;color:#666;font-size:13px}
 #big div button{font:inherit;color:#1a1a1a;background:none;border:0;padding:12px 0;cursor:pointer}
-@media(max-width:700px){body{padding:0 18px}header,footer{gap:4px 18px;padding:20px 0}header a:first-child{width:100%}h1{margin-top:24px}.grid,.info{grid-template-columns:1fr}.grid{gap:32px}.row{flex-direction:column;max-width:none!important;gap:24px;margin-bottom:24px}.row figure{flex:none!important;width:100%}}
+@media(max-width:700px){.hero{padding:24px 0 40px}.hero h1{font-size:42px}body{padding:0 18px}header,footer{gap:4px 18px;padding:20px 0}header a:first-child{width:100%}h1{margin-top:24px}.grid,.info{grid-template-columns:1fr}.grid{gap:32px}.row{flex-direction:column;max-width:none!important;gap:24px;margin-bottom:24px}.row figure{flex:none!important;width:100%}}
 </style>
 </head>
 <body>
-<header><a href="#">Shivang Madaan</a><a href="#">Work</a><a href="#photography">Photography</a><a href="#about">About</a></header>
+<header><a href="#">Shivang Madaan</a><a href="#work">Work</a><a href="#photography">Photography</a><a href="#about">About</a></header>
 
 <main id="v-home">
-<h1>Shivang Madaan</h1>
-<div class="intro">
+<div class="hero">
+<h1>Shivang Madaan<br><span>Architecture</span></h1>
 <p>I am an architectural designer from Jalandhar, India, and an M.Arch candidate at Virginia Tech, graduating in May 2027.</p>
-<p>In summer 2026 I was a student designer at Virginia Tech’s Community Design Assistance Center, working on projects in Critz, Dillwyn and Fredericksburg, Virginia. Before Virginia Tech, I spent more than eighteen months at Idea Designers in Amritsar, where I was project architect on Kazan, a hotel and restaurant completed in 2025.</p>
+<p>In summer 2026 I was a student designer at Virginia Tech’s Community Design Assistance Center. Before that, I was project architect on Kazan, a hotel and restaurant completed in 2025, at Idea Designers in Amritsar.</p>
+<div class="btns"><a href="#work">See the work</a><a href="portfolio.pdf">Download portfolio (PDF)</a></div>
 </div>
-<div class="grid">
+<div class="grid" id="work">
 <a href="#futurehaus"><img src="img/futurehaus/cover.jpg" width="1600" height="1200" alt=""><b>FutureHAUS</b><span>Full-scale bathroom mockup, 2026</span></a>
 <a href="#kazan"><img src="img/kazan/cover.jpg" width="1600" height="1200" alt=""><b>Kazan</b><span>Hotel and restaurant, 2025</span></a>
 <a href="#reboot"><img src="img/reboot/cover.jpg" width="1600" height="1200" alt=""><b>Reboot</b><span>Drug rehab center, 2024</span></a>
 <a href="#quiet-by-layers"><img src="img/quiet-by-layers/cover.jpg" width="1600" height="1200" alt=""><b>Quiet by Layers</b><span>M.Arch thesis, in progress, 2027</span></a>
 <a href="#jammu"><img src="img/jammu/cover.jpg" width="1600" height="1200" alt=""><b>Jammu’s built heritage</b><span>Measured drawings, 2023</span></a>
 <a href="#robotic"><img src="img/robotic/cover.jpg" width="1600" height="1200" alt=""><b>Robotic column</b><span>3D-printed by a robot arm, 2025</span></a>
+<a href="#memorial"><img src="img/memorial/cover.jpg" width="1600" height="1200" alt=""><b>Madan Lal Dhingra Memorial</b><span>Memorial competition entry, 2021</span></a>
 <a href="#squash"><img src="img/squash/cover.jpg" width="1600" height="1200" alt=""><b>School squash courts</b><span>The Senior Study II, 2022</span></a>
 <a href="#residence"><img src="img/residence/cover.jpg" width="1600" height="1200" alt=""><b>Construction drawings</b><span>Private residence and interiors, 2024</span></a>
 </div>
@@ -192,6 +197,23 @@ figcaption{font-size:13px;margin-top:8px}
 <p>Each design starts from a different profile and twist, shown in elevation and from above.</p>
 <div class="row"><figure style="flex:1.413"><button data-big="img/robotic/designs.jpg"><img src="img/robotic/designs-s.jpg" srcset="img/robotic/designs-s.jpg 1400w, img/robotic/designs.jpg 1907w" sizes="(max-width:700px) 100vw, min(100vw, 1400px)" width="1907" height="1350" alt="Three designs by Group 3 and, right, the printed column" loading=lazy></button><figcaption>Three designs by Group 3 and, right, the printed column</figcaption></figure></div>
 </section>
+<p class="next"><a href="#memorial">Next: Madan Lal Dhingra Memorial</a></p>
+</main>
+<main id="v-memorial" hidden>
+<h1>Madan Lal Dhingra Memorial</h1>
+<div class="info"><div><p>This memorial for Amritsar honors the freedom fighter Madan Lal Dhingra. Its parametric wall, made in Rhino, shows Dhingra’s face.</p><p>In a corner of the gallery, reflective glass lets viewers see a noose around their own neck, a reference to Dhingra’s sacrifice for India’s freedom. The design was modeled in Revit, rendered in Enscape and completed within a week.</p></div><dl><div><dt>Role</dt><dd>2D drawings and 3D modeling</dd></div><div><dt>Team</dt><dd>Shivang Madaan; Aaditya Chaudhary (2D drawings, presentation)</dd></div><div><dt>Location</dt><dd>Amritsar, Punjab</dd></div><div><dt>Site</dt><dd>1,200 m²</dd></div><div><dt>Year</dt><dd>2021</dd></div><div><dt>Outcome</dt><dd>Shortlisted by the Punjab Government</dd></div></dl></div>
+<section>
+<h2>Renders</h2>
+<div class="row"><figure style="flex:1.778"><button data-big="img/memorial/lead.jpg"><img src="img/memorial/lead-s.jpg" srcset="img/memorial/lead-s.jpg 1400w, img/memorial/lead.jpg 2400w" sizes="(max-width:700px) 100vw, min(100vw, 1400px)" width="2400" height="1350" alt="The parametric wall from the path" loading=lazy></button><figcaption>The parametric wall from the path</figcaption></figure></div>
+<div class="row"><figure style="flex:1.778"><button data-big="img/memorial/court.jpg"><img src="img/memorial/court-s.jpg" srcset="img/memorial/court-s.jpg 1400w, img/memorial/court.jpg 2400w" sizes="(max-width:700px) 100vw, min(50vw, 700px)" width="2400" height="1350" alt="Courtyard and wall" loading=lazy></button><figcaption>Courtyard and wall</figcaption></figure><figure style="flex:1.778"><button data-big="img/memorial/aerial.jpg"><img src="img/memorial/aerial-s.jpg" srcset="img/memorial/aerial-s.jpg 1400w, img/memorial/aerial.jpg 2400w" sizes="(max-width:700px) 100vw, min(50vw, 700px)" width="2400" height="1350" alt="Site from above" loading=lazy></button><figcaption>Site from above</figcaption></figure></div>
+</section>
+<section>
+<h2>Drawings</h2>
+<p>The boundary wall is inspired by the British crinkle-crankle wall, a reference to Dhingra’s final moments in the UK. Inside it are a gallery, a shop, a ticket counter, a store and restrooms.</p>
+<div class="row"><figure style="flex:5.755"><button data-big="img/memorial/s1.jpg"><img src="img/memorial/s1-s.jpg" srcset="img/memorial/s1-s.jpg 1400w, img/memorial/s1.jpg 3200w" sizes="(max-width:700px) 100vw, min(100vw, 1400px)" width="3200" height="556" alt="Section facing the wall" loading=lazy></button><figcaption>Section facing the wall</figcaption></figure></div>
+<div class="row"><figure style="flex:5.755"><button data-big="img/memorial/s2.jpg"><img src="img/memorial/s2-s.jpg" srcset="img/memorial/s2-s.jpg 1400w, img/memorial/s2.jpg 3200w" sizes="(max-width:700px) 100vw, min(100vw, 1400px)" width="3200" height="556" alt="Section through the wall" loading=lazy></button><figcaption>Section through the wall</figcaption></figure></div>
+<div class="row"><figure style="flex:1.753"><button data-big="img/memorial/wall.jpg"><img src="img/memorial/wall-s.jpg" srcset="img/memorial/wall-s.jpg 1400w, img/memorial/wall.jpg 1560w" sizes="(max-width:700px) 100vw, min(100vw, 1400px)" width="1560" height="890" alt="Elevation of the wall" loading=lazy></button><figcaption>Elevation of the wall</figcaption></figure></div>
+</section>
 <p class="next"><a href="#squash">Next: School squash courts</a></p>
 </main>
 <main id="v-squash" hidden>
@@ -233,10 +255,10 @@ figcaption{font-size:13px;margin-top:8px}
 <h1>Photography</h1>
 <div class="row"><figure style="flex:0.800"><button data-big="img/photo/03.jpg"><img src="img/photo/03-s.jpg" srcset="img/photo/03-s.jpg 1400w, img/photo/03.jpg 2400w" sizes="(max-width:700px) 100vw, min(33vw, 462px)" width="2400" height="3000" alt="Taj Mahal, Agra" loading=lazy></button><figcaption>Taj Mahal, Agra</figcaption></figure><figure style="flex:0.800"><button data-big="img/photo/02.jpg"><img src="img/photo/02-s.jpg" srcset="img/photo/02-s.jpg 1400w, img/photo/02.jpg 2400w" sizes="(max-width:700px) 100vw, min(33vw, 462px)" width="2400" height="3000" alt="Lotus Temple, Delhi" loading=lazy></button><figcaption>Lotus Temple, Delhi</figcaption></figure><figure style="flex:0.800"><button data-big="img/photo/04.jpg"><img src="img/photo/04-s.jpg" srcset="img/photo/04-s.jpg 1400w, img/photo/04.jpg 2400w" sizes="(max-width:700px) 100vw, min(33vw, 462px)" width="2400" height="3000" alt="Qutub complex, Delhi" loading=lazy></button><figcaption>Qutub complex, Delhi</figcaption></figure></div>
 <div class="row"><figure style="flex:0.800"><button data-big="img/photo/05.jpg"><img src="img/photo/05-s.jpg" srcset="img/photo/05-s.jpg 1400w, img/photo/05.jpg 2400w" sizes="(max-width:700px) 100vw, min(35vw, 490px)" width="2400" height="3000" alt="Lotus Temple, Delhi" loading=lazy></button><figcaption>Lotus Temple, Delhi</figcaption></figure><figure style="flex:0.800"><button data-big="img/photo/06.jpg"><img src="img/photo/06-s.jpg" srcset="img/photo/06-s.jpg 1400w, img/photo/06.jpg 2400w" sizes="(max-width:700px) 100vw, min(35vw, 490px)" width="2400" height="3000" alt="Keppel Bay, Singapore" loading=lazy></button><figcaption>Keppel Bay, Singapore</figcaption></figure><figure style="flex:0.666"><button data-big="img/photo/07.jpg"><img src="img/photo/07-s.jpg" width="1333" height="2000" alt="Blacksburg, Virginia" loading=lazy></button><figcaption>Blacksburg, Virginia</figcaption></figure></div>
-<div class="row"><figure style="flex:1.500"><button data-big="img/photo/08.jpg"><img src="img/photo/08-s.jpg" srcset="img/photo/08-s.jpg 1400w, img/photo/08.jpg 2000w" sizes="(max-width:700px) 100vw, min(48vw, 672px)" width="2000" height="1333" alt="Vaulted hall. On site, 2024. Idea Designers project" loading=lazy></button><figcaption>Vaulted hall. On site, 2024. Idea Designers project</figcaption></figure><figure style="flex:1.633"><button data-big="img/photo/09.jpg"><img src="img/photo/09-s.jpg" srcset="img/photo/09-s.jpg 1400w, img/photo/09.jpg 2000w" sizes="(max-width:700px) 100vw, min(52vw, 728px)" width="2000" height="1225" alt="Himachal Pradesh" loading=lazy></button><figcaption>Himachal Pradesh</figcaption></figure></div>
+<div class="row"><figure style="flex:1.633"><button data-big="img/photo/08.jpg"><img src="img/photo/08-s.jpg" srcset="img/photo/08-s.jpg 1400w, img/photo/08.jpg 2000w" sizes="(max-width:700px) 100vw, min(50vw, 700px)" width="2000" height="1225" alt="Vaulted hall. On site, 2024. Idea Designers project" loading=lazy></button><figcaption>Vaulted hall. On site, 2024. Idea Designers project</figcaption></figure><figure style="flex:1.633"><button data-big="img/photo/09.jpg"><img src="img/photo/09-s.jpg" srcset="img/photo/09-s.jpg 1400w, img/photo/09.jpg 2000w" sizes="(max-width:700px) 100vw, min(50vw, 700px)" width="2000" height="1225" alt="Himachal Pradesh" loading=lazy></button><figcaption>Himachal Pradesh</figcaption></figure></div>
 <div class="row"><figure style="flex:0.666"><button data-big="img/photo/10.jpg"><img src="img/photo/10-s.jpg" width="1333" height="2000" alt="Blacksburg, Virginia" loading=lazy></button><figcaption>Blacksburg, Virginia</figcaption></figure><figure style="flex:0.666"><button data-big="img/photo/12.jpg"><img src="img/photo/12-s.jpg" width="1333" height="2000" alt="Blacksburg, Virginia" loading=lazy></button><figcaption>Blacksburg, Virginia</figcaption></figure><figure style="flex:0.629"><button data-big="img/photo/14.jpg"><img src="img/photo/14-s.jpg" width="1258" height="2000" alt="Blacksburg, Virginia" loading=lazy></button><figcaption>Blacksburg, Virginia</figcaption></figure></div>
-<div class="row"><figure style="flex:1.500"><button data-big="img/photo/11.jpg"><img src="img/photo/11-s.jpg" srcset="img/photo/11-s.jpg 1400w, img/photo/11.jpg 2000w" sizes="(max-width:700px) 100vw, min(33vw, 462px)" width="2000" height="1333" alt="Thatch roof. On site, 2024. Idea Designers project" loading=lazy></button><figcaption>Thatch roof. On site, 2024. Idea Designers project</figcaption></figure><figure style="flex:1.500"><button data-big="img/photo/13.jpg"><img src="img/photo/13-s.jpg" srcset="img/photo/13-s.jpg 1400w, img/photo/13.jpg 2000w" sizes="(max-width:700px) 100vw, min(33vw, 462px)" width="2000" height="1333" alt="Ceiling. On site, 2024. Idea Designers project" loading=lazy></button><figcaption>Ceiling. On site, 2024. Idea Designers project</figcaption></figure><figure style="flex:1.500"><button data-big="img/photo/15.jpg"><img src="img/photo/15-s.jpg" srcset="img/photo/15-s.jpg 1400w, img/photo/15.jpg 2000w" sizes="(max-width:700px) 100vw, min(33vw, 462px)" width="2000" height="1333" alt="Stone seat and fountain. On site, 2024. Idea Designers project" loading=lazy></button><figcaption>Stone seat and fountain. On site, 2024. Idea Designers project</figcaption></figure></div>
-<div class="row"><figure style="flex:0.666"><button data-big="img/photo/16.jpg"><img src="img/photo/16-s.jpg" width="1333" height="2000" alt="Blacksburg, Virginia" loading=lazy></button><figcaption>Blacksburg, Virginia</figcaption></figure><figure style="flex:0.666"><button data-big="img/photo/17.jpg"><img src="img/photo/17-s.jpg" width="1333" height="2000" alt="Arched facade. On site, 2024. Idea Designers project" loading=lazy></button><figcaption>Arched facade. On site, 2024. Idea Designers project</figcaption></figure><figure style="flex:1.499"><button data-big="img/photo/18.jpg"><img src="img/photo/18-s.jpg" srcset="img/photo/18-s.jpg 1400w, img/photo/18.jpg 2000w" sizes="(max-width:700px) 100vw, min(53vw, 742px)" width="2000" height="1334" alt="Thatch. On site, 2024. Idea Designers project" loading=lazy></button><figcaption>Thatch. On site, 2024. Idea Designers project</figcaption></figure></div>
+<div class="row"><figure style="flex:1.633"><button data-big="img/photo/11.jpg"><img src="img/photo/11-s.jpg" srcset="img/photo/11-s.jpg 1400w, img/photo/11.jpg 2000w" sizes="(max-width:700px) 100vw, min(33vw, 462px)" width="2000" height="1225" alt="Thatch roof. On site, 2024. Idea Designers project" loading=lazy></button><figcaption>Thatch roof. On site, 2024. Idea Designers project</figcaption></figure><figure style="flex:1.633"><button data-big="img/photo/13.jpg"><img src="img/photo/13-s.jpg" srcset="img/photo/13-s.jpg 1400w, img/photo/13.jpg 2000w" sizes="(max-width:700px) 100vw, min(33vw, 462px)" width="2000" height="1225" alt="Ceiling. On site, 2024. Idea Designers project" loading=lazy></button><figcaption>Ceiling. On site, 2024. Idea Designers project</figcaption></figure><figure style="flex:1.633"><button data-big="img/photo/15.jpg"><img src="img/photo/15-s.jpg" srcset="img/photo/15-s.jpg 1400w, img/photo/15.jpg 2000w" sizes="(max-width:700px) 100vw, min(33vw, 462px)" width="2000" height="1225" alt="Stone seat and fountain. On site, 2024. Idea Designers project" loading=lazy></button><figcaption>Stone seat and fountain. On site, 2024. Idea Designers project</figcaption></figure></div>
+<div class="row"><figure style="flex:0.666"><button data-big="img/photo/16.jpg"><img src="img/photo/16-s.jpg" width="1333" height="2000" alt="Blacksburg, Virginia" loading=lazy></button><figcaption>Blacksburg, Virginia</figcaption></figure><figure style="flex:0.705"><button data-big="img/photo/17.jpg"><img src="img/photo/17-s.jpg" width="1333" height="1890" alt="Arched facade. On site, 2024. Idea Designers project" loading=lazy></button><figcaption>Arched facade. On site, 2024. Idea Designers project</figcaption></figure><figure style="flex:1.631"><button data-big="img/photo/18.jpg"><img src="img/photo/18-s.jpg" srcset="img/photo/18-s.jpg 1400w, img/photo/18.jpg 2000w" sizes="(max-width:700px) 100vw, min(54vw, 756px)" width="2000" height="1226" alt="Thatch. On site, 2024. Idea Designers project" loading=lazy></button><figcaption>Thatch. On site, 2024. Idea Designers project</figcaption></figure></div>
 <p><a href="https://madaanshivang.darkroom.com/">Buy a print</a></p>
 </main>
 
@@ -259,9 +281,9 @@ figcaption{font-size:13px;margin-top:8px}
 const views=[...document.querySelectorAll('main')],big=document.getElementById('big'),bi=big.querySelector('img');
 function show(){
   const v=document.getElementById('v-'+location.hash.slice(1))||document.getElementById('v-home');
-  views.forEach(m=>m.hidden=m!==v);
+  views.forEach(m=>m.hidden=m!==v);document.body.classList.toggle('home',v.id==='v-home');
   const h=v.id==='v-home'?'':v.querySelector('h1').textContent+' – ';
-  document.title=h+'Shivang Madaan';if(big.open)big.close();scrollTo(0,0);
+  document.title=h+'Shivang Madaan';if(big.open)big.close();location.hash==='#work'?document.getElementById('work').scrollIntoView():scrollTo(0,0);
 }
 addEventListener('hashchange',show);show();
 document.addEventListener('click',e=>{
