@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#4b5320">
+<meta name="theme-color" content="#0d0e0b">
 <title>Shivang Madaan | Links</title>
 <meta name="description" content="Architectural designer. M.Arch candidate, Virginia Tech. Available from June 2027.">
 <meta property="og:type" content="website">
@@ -20,26 +20,30 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light}
+:root{color-scheme:dark;--acc:#a7b45c;--rule:#2d2f27;--mut:#b4b5ac;--ar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.4'%3E%3Cpath d='M1.5 10.5l9-9M3.5 1.5h7v7'/%3E%3C/svg%3E")}
 *{box-sizing:border-box}
-body{margin:0;background:#4b5320;color:#fff;font:16px/1.45 "Hanken Grotesk",Helvetica,Arial,sans-serif}
-main{min-height:100vh;min-height:100svh;max-width:480px;margin:0 auto;display:flex;flex-direction:column}
-.photo{flex:1 1 0;min-height:108px;max-height:360px;position:relative;overflow:hidden}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
-.photo::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(#4b532000,#4b5320)}
-.text{padding:12px 20px max(20px,env(safe-area-inset-bottom))}
-h1{font-size:34px;line-height:1.05;font-weight:600;letter-spacing:-.025em;margin:0 0 8px}
-p{margin:0 0 18px}p b{font-weight:600;color:#e3e8b8}
-nav{display:grid;gap:8px}
-nav a{display:flex;align-items:center;justify-content:center;min-height:50px;padding:8px 20px;border:1px solid #fff;border-radius:99px;font-weight:600;color:inherit;text-decoration:none}
-nav a:first-child,nav a:hover,nav a:active{background:#000;border-color:#000}
-:focus-visible{outline:2px solid #fff;outline-offset:3px}
-@media(min-width:700px){body{background:#000}main{min-height:0;margin:40px auto;background:#4b5320}.photo{flex:none;height:300px}.text{padding:28px}}
+body{margin:0;font:16px/1.45 "Hanken Grotesk",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.photo{position:relative;overflow:hidden}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+h1{font-size:28px;line-height:1.1;font-weight:600;letter-spacing:-.02em;margin:0 0 6px}
+p{margin:0}p b{display:block;font-weight:400}
+nav a{display:flex;align-items:center;justify-content:space-between;min-height:48px;border-top:1px solid var(--rule);color:inherit;text-decoration:none;transition:color .15s,padding .15s}
+nav a::after{content:"";width:12px;height:12px;background:var(--acc);-webkit-mask:var(--ar) center/contain no-repeat;mask:var(--ar) center/contain no-repeat;transition:transform .15s}
+nav a:hover::after{transform:translate(2px,-2px)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+body{background:#0d0e0b;color:#f3f3ee}p{color:var(--mut)}p b{color:var(--acc)}
+.photo{flex:1 1 0;min-height:104px}
+.photo img{object-position:56% 30%}
+.text{padding:24px 24px max(16px,env(safe-area-inset-bottom))}
+nav{margin-top:22px}nav a:hover{color:var(--acc)}
+@media(max-height:640px) and (max-width:699px){.text{padding-top:16px}nav{margin-top:12px}nav a{min-height:44px}}
+@media(min-width:700px){main{flex-direction:row}.photo{flex:1.35 1 0}.text{flex:1 1 0;padding:48px;display:flex;flex-direction:column}nav{margin-top:auto}nav a{min-height:56px}}
 </style>
 </head>
 <body>
 <main>
-<div class="photo"><img src="../img/hero-s.jpg" width="1400" height="1050" alt="Lotus Temple, Delhi, seen from below" draggable="false" oncontextmenu="return false"></div>
+<div class="photo"><img src="../img/hero-s.jpg" srcset="../img/hero-s.jpg 1400w,../img/hero.jpg 2800w" sizes="(min-width:700px) 60vw,100vw" width="2800" height="2100" alt="Lotus Temple, Delhi, seen from below" draggable="false" oncontextmenu="return false"></div>
 <div class="text">
 <h1>Shivang Madaan</h1>
 <p>Architectural designer. M.Arch candidate, Virginia Tech. <b>Available from June 2027.</b></p>
