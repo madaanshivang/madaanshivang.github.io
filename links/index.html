@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4b5320">
 <title>Shivang Madaan | Links</title>
 <meta name="description" content="Architectural designer. M.Arch candidate, Virginia Tech. Available from June 2027.">
 <meta property="og:type" content="website">
@@ -21,18 +22,19 @@
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;background:#f5f2ec;color:#1a1a1a;font:16px/1.45 "Hanken Grotesk",Helvetica,Arial,sans-serif}
+body{margin:0;background:#4b5320;color:#fff;font:16px/1.45 "Hanken Grotesk",Helvetica,Arial,sans-serif}
 main{min-height:100vh;min-height:100svh;max-width:480px;margin:0 auto;display:flex;flex-direction:column}
 .photo{flex:1 1 0;min-height:108px;max-height:360px;position:relative;overflow:hidden}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
-.text{padding:20px 20px max(20px,env(safe-area-inset-bottom))}
+.photo::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(#4b532000,#4b5320)}
+.text{padding:12px 20px max(20px,env(safe-area-inset-bottom))}
 h1{font-size:34px;line-height:1.05;font-weight:600;letter-spacing:-.025em;margin:0 0 8px}
-p{margin:0 0 18px}p b{font-weight:600;color:#b5442c}
+p{margin:0 0 18px}p b{font-weight:600;color:#e3e8b8}
 nav{display:grid;gap:8px}
-nav a{display:flex;align-items:center;justify-content:center;min-height:50px;padding:8px 20px;border:1px solid #1a1a1a;border-radius:99px;font-weight:600;color:inherit;text-decoration:none}
-nav a:first-child,nav a:hover,nav a:active{background:#1a1a1a;color:#fff}
-:focus-visible{outline:2px solid #b5442c;outline-offset:3px}
-@media(min-width:700px){main{min-height:0;margin:40px auto;background:#fff}.photo{flex:none;height:300px}.text{padding:28px}}
+nav a{display:flex;align-items:center;justify-content:center;min-height:50px;padding:8px 20px;border:1px solid #fff;border-radius:99px;font-weight:600;color:inherit;text-decoration:none}
+nav a:first-child,nav a:hover,nav a:active{background:#000;border-color:#000}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(min-width:700px){body{background:#000}main{min-height:0;margin:40px auto;background:#4b5320}.photo{flex:none;height:300px}.text{padding:28px}}
 </style>
 </head>
 <body>
